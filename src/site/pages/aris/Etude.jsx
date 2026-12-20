@@ -17,7 +17,6 @@ function Bloc({ b }) {
       <section className="wrap py-12 lg:py-16">
         <Titre>{b.titre}</Titre>
         <Reveal className="rounded-[24px] overflow-hidden aspect-[1344/520] relative" style={{ background: b.fond }}>
-          <div className="absolute inset-0 opacity-40" style={{ backgroundImage: 'linear-gradient(rgba(0,0,0,.08) 1px, transparent 1px), linear-gradient(90deg, rgba(0,0,0,.08) 1px, transparent 1px)', backgroundSize: '40px 40px' }} aria-hidden="true" />
           <img src={b.src} alt={b.titre} loading="lazy" className="relative w-full h-full object-cover" />
         </Reveal>
       </section>
@@ -27,7 +26,7 @@ function Bloc({ b }) {
     return (
       <section className="py-12 lg:py-16">
         <div className="wrap"><Titre>{b.titre}</Titre></div>
-        <Reveal className="wrap"><div className="rounded-[24px] overflow-hidden aspect-[16/9]"><img src={b.src} alt={b.legende || b.titre} loading="lazy" className="w-full h-full object-cover" /></div></Reveal>
+        <Reveal className="wrap"><div className={`rounded-[24px] overflow-hidden ${b.ratio || 'aspect-[16/9]'}`}><img src={b.src} alt={b.legende || b.titre} loading="lazy" className="w-full h-full object-cover" /></div></Reveal>
       </section>
     );
   }
@@ -86,7 +85,7 @@ export default function EtudeDeCas() {
 
       {/* Grande image */}
       <section className="wrap pb-12 anim-fondu" style={{ '--d': '300ms' }}>
-        <Visuel v={p.couverture} alt={`${p.nom} — ${p.discipline}`} fit={p.couverture.fond === '#FFFFFF' ? 'contain' : 'cover'} className="rounded-[28px] aspect-[4/3] md:aspect-[1344/760]" />
+        <Visuel v={p.grande || p.couverture} alt={`${p.nom}, ${p.discipline}`} fit={(p.grande || p.couverture).fond === '#FFFFFF' ? 'contain' : 'cover'} className="rounded-[28px] aspect-[4/3] md:aspect-[1344/760]" />
       </section>
 
       {/* Contexte, enjeu, approche */}
