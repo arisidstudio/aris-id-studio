@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Seo } from '../../../components/Seo';
-import { Reveal, Btn, Arc } from '../../ui';
+import { Reveal, Btn, Carrousel } from '../../ui';
 import { SERIES, SERIES_RUBAN } from '../../data';
 import { AppelLdj, BlocOffre } from './commun';
 
@@ -182,21 +182,23 @@ function Viseur() {
 function Dernieres() {
   const liste = SERIES_RUBAN.map((slug) => SERIES.find((s) => s.slug === slug));
   return (
-    <section className="bg-ldj-surface pt-20 lg:pt-28 overflow-hidden">
+    <section className="bg-ldj-surface pt-20 lg:pt-28 pb-20 lg:pb-28 overflow-hidden">
       <div className="wrap flex items-end justify-between gap-6 mb-6 lg:mb-10">
         <Reveal as="h2" className="n-l">Dernières séries</Reveal>
       </div>
-      <Arc items={liste} carte={{ w: 250, h: 330 }} carteMobile={{ w: 150, h: 200 }}
-        bas={<Link to="/photo/series" className="btn bg-ldj-rouge text-ldj-creme !py-3 !px-6 text-[15px] shadow-[0_10px_30px_-10px_rgba(0,0,0,.8)]">Toutes les séries <span className="fl" aria-hidden="true">→</span></Link>}
-        renderCarte={(s, dup) => (
-        <Link to={`/photo/series/${s.slug}`} tabIndex={dup ? -1 : undefined} draggable="false" className="arc-cadre relative block w-full h-full rounded-[4px] overflow-hidden bg-ldj-fond">
-          <img src={s.couverture} alt={dup ? '' : `${s.nom} — série ${s.type.toLowerCase()}`} draggable="false" className="w-full h-full object-cover pointer-events-none" />
-          <span className="arc-nom absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-black/75 to-transparent">
-            <span className="block n-l !text-[clamp(20px,2.2vw,30px)]">{s.nom}</span>
-            <span className="block label !text-[10px] text-ldj-creme/75 mt-1">{s.lieu} · {s.annee} · {s.type}</span>
-          </span>
-        </Link>
-      )} />
+      <Carrousel items={liste} ton="ldj"
+        bas={<Link to="/photo/series" className="label link-u text-ldj-creme/85">Toutes les séries →</Link>}
+        renderCarte={(s, actif) => (
+          <Link to={`/photo/series/${s.slug}`} draggable="false" tabIndex={actif ? 0 : -1} className="block rounded-[10px] bg-ldj-creme p-2 text-ldj-fond">
+            <div className="media rounded-[6px] overflow-hidden aspect-[4/5] bg-ldj-fond">
+              <img src={s.couverture} alt={`${s.nom}, série ${s.type.toLowerCase()}`} draggable="false" className="w-full h-full object-cover object-[center_25%] pointer-events-none" />
+            </div>
+            <div className="flex items-center justify-between gap-3 px-2 pt-3 pb-1.5">
+              <span className="n-l !text-[22px] sm:!text-[26px] truncate">{s.nom}</span>
+              <span className="shrink-0 rounded-full border border-ldj-fond/70 px-3 py-0.5 text-[12px] sm:text-[13px]">{s.type}</span>
+            </div>
+          </Link>
+        )} />
     </section>
   );
 }

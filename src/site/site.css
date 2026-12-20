@@ -122,3 +122,9 @@ details > summary::-webkit-details-marker { display: none; }
 .arc-carte .arc-info { opacity: 0; transform: translateY(8px); transition: opacity .35s, transform .35s; }
 .arc-carte:hover .arc-info { opacity: 1; transform: none; }
 .arc-zone:hover .arc-carte:not(:hover) > * { filter: brightness(.55) saturate(.7); }
+
+/* Carrousel courbe */
+.carrousel-carte > * { transition: transform .45s cubic-bezier(.2,.8,.2,1), box-shadow .45s; }
+.carrousel-carte:hover > * { transform: translateY(-8px); box-shadow: 0 30px 60px -25px rgba(0,0,0,.7); }
+.carrousel-carte .media img { transition: transform .8s cubic-bezier(.2,.8,.2,1); }
+.carrousel-carte:hover .media img { transform: scale(1.06); }

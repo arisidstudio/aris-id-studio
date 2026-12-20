@@ -156,3 +156,100 @@ export function Arc({ items, renderCarte, carte = { w: 260, h: 340 }, carteMobil
     </div>
   );
 }
+
+/* Carrousel courbe (inspiré de fourstripes.com.au) : les cartes sont posées sur
+   l'intérieur d'un cylindre. Défile tout seul, pause au survol, glisser au doigt,
+   boutons Précédent / Suivant et tirets de progression. */
+export function Carrousel({ items, renderCarte, ton = 'aris', autoplay = 4500, bas = null }) {
+  const N = items.length;
+  const zone = useRef(null);
+  const refs = useRef([]);
+  const st = useRef({ pos: 0, cible: 0, drag: false, x0: 0, p0: 0, moved: false, hover: false, last: 0 });
+  const [actif, setActif] = useState(0);
+  const [dim, setDim] = useState({ w: 420, gap: 32 });
+
+  useEffect(() => {
+    const calc = () => {
+      const vw = zone.current ? zone.current.clientWidth : window.innerWidth;
+      const k = ton === 'aris' ? 0.3 : 0.24;
+      setDim(vw < 768 ? { w: Math.round(vw * (ton === 'aris' ? 0.74 : 0.62)), gap: 16 } : { w: Math.round(Math.min(ton === 'aris' ? 560 : 420, vw * k)), gap: 36 });
+    };
+    calc(); window.addEventListener('resize', calc);
+    return () => window.removeEventListener('resize', calc);
+  }, [ton]);
+
+  useEffect(() => {
+    let raf;
+    const tick = () => {
+      const s = st.current;
+      if (!s.drag) s.pos += (s.cible - s.pos) * 0.09;
+      const pas = dim.w + dim.gap;
+      refs.current.forEach((el, i) => {
+        if (!el) return;
+        let d = ((i - s.pos) % N + N) % N;
+        if (d > N / 2) d -= N;
+        const a = Math.max(-2.6, Math.min(2.6, d));
+        const x = a * pas * 0.98 + (d - a) * pas;
+        const z = Math.abs(a) * Math.abs(a) * 38;
+        const rot = -a * 16;
+        el.style.transform = `translateX(${x}px) translateZ(${z}px) rotateY(${rot}deg)`;
+        el.style.opacity = Math.abs(d) > 2.6 ? '0' : '1';
+        el.style.zIndex = String(100 - Math.round(Math.abs(d) * 10));
+        el.style.pointerEvents = Math.abs(d) > 2.4 ? 'none' : 'auto';
+      });
+      const i = ((Math.round(s.pos) % N) + N) % N;
+      setActif((v) => (v === i ? v : i));
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [dim, N]);
+
+  useEffect(() => {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce || !autoplay) return;
+    const t = setInterval(() => { const s = st.current; if (!s.hover && !s.drag) s.cible = Math.round(s.cible) + 1; }, autoplay);
+    return () => clearInterval(t);
+  }, [autoplay]);
+
+  const aller = (k) => { const s = st.current; s.cible = Math.round(s.cible) + k; };
+  const versIndex = (i) => { const s = st.current; const c = ((Math.round(s.cible) % N) + N) % N; let d = i - c; if (d > N / 2) d -= N; if (d < -N / 2) d += N; s.cible = Math.round(s.cible) + d; };
+  const down = (e) => { const s = st.current; s.drag = true; s.moved = false; s.x0 = e.clientX; s.p0 = s.pos; };
+  const move = (e) => { const s = st.current; if (!s.drag) return; const dx = e.clientX - s.x0; if (Math.abs(dx) > 5) s.moved = true; s.pos = s.p0 - dx / (dim.w + dim.gap); };
+  const up = () => { const s = st.current; if (!s.drag) return; s.drag = false; s.cible = Math.round(s.pos); };
+
+  const btn = ton === 'aris' ? 'bg-aris-jaune text-aris-encre' : 'bg-ldj-rouge text-ldj-creme';
+  const tiret = ton === 'aris' ? 'bg-aris-jaune' : 'bg-ldj-rouge';
+  const hMax = ton === 'aris' ? dim.w * 0.62 + 90 : dim.w * 1.25 + 90;
+  return (
+    <div>
+      <div ref={zone} className="carrousel relative select-none touch-pan-y cursor-grab active:cursor-grabbing"
+        style={{ height: hMax + 60, perspective: '1400px', perspectiveOrigin: '50% 40%' }}
+        onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerLeave={up} onPointerCancel={up}
+        onClickCapture={(e) => { if (st.current.moved) { e.preventDefault(); e.stopPropagation(); } }}
+        onMouseEnter={() => { st.current.hover = true; }} onMouseLeave={() => { st.current.hover = false; }}
+        role="region" aria-roledescription="carrousel" aria-label={ton === 'aris' ? 'Projets' : 'Séries'}>
+        <div className="absolute inset-0" style={{ transformStyle: 'preserve-3d' }}>
+          {items.map((it, i) => (
+            <div key={i} ref={(el) => { refs.current[i] = el; }} className="carrousel-carte absolute top-[30px]"
+              style={{ width: dim.w, left: `calc(50% - ${dim.w / 2}px)`, transformStyle: 'preserve-3d', willChange: 'transform' }}
+              aria-hidden={i !== actif ? undefined : undefined}>
+              {renderCarte(it, i === actif)}
+            </div>
+          ))}
+        </div>
+      </div>
+      <div className="flex items-center justify-center gap-3 sm:gap-7 mt-2 px-4">
+        <button type="button" onClick={() => aller(-1)} className={`btn !py-2.5 !px-4 sm:!py-3 sm:!px-6 shrink-0 ${btn}`} aria-label="Précédent">Préc.</button>
+        <div className="flex items-center gap-1.5 sm:gap-2 min-w-0" role="tablist" aria-label="Choisir une carte">
+          {items.map((_, i) => (
+            <button key={i} type="button" role="tab" aria-selected={i === actif} aria-label={`Carte ${i + 1}`} onClick={() => versIndex(i)}
+              className={`h-[3px] rounded-full transition-all duration-500 ${i === actif ? `w-6 sm:w-10 ${tiret}` : `w-3 sm:w-6 ${ton === 'aris' ? 'bg-white/25' : 'bg-ldj-creme/25'} hover:bg-white/50`}`} />
+          ))}
+        </div>
+        <button type="button" onClick={() => aller(1)} className={`btn !py-2.5 !px-4 sm:!py-3 sm:!px-6 shrink-0 ${btn}`} aria-label="Suivant">Suiv.</button>
+      </div>
+      {bas && <div className="flex justify-center mt-8">{bas}</div>}
+    </div>
+  );
+}

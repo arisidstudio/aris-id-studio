@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Seo } from '../../../components/Seo';
-import { Reveal, Btn, Arc, useInView } from '../../ui';
+import { Reveal, Btn, Carrousel, useInView } from '../../ui';
 import { PROJECTS, METHODE } from '../../data';
 import { CarteProjet, AppelFinal, Kicker, Portable, Visuel } from './commun';
 
@@ -65,24 +65,27 @@ function Positionnement() {
 
 function Projets() {
   return (
-    <section className="bg-aris-encre text-white pt-20 lg:pt-28 overflow-hidden">
+    <section className="bg-aris-encre text-white pt-20 lg:pt-28 pb-20 lg:pb-28 overflow-hidden">
       <div className="wrap flex flex-col sm:flex-row sm:items-center justify-between gap-6 mb-6 lg:mb-10">
         <Reveal as="h2" className="font-display font-semibold text-[clamp(32px,4.4vw,64px)] leading-[1.05] tracking-[-.03em]">
           Des marques qui <span className="inline-block bg-aris-jaune text-aris-encre px-3 lg:px-4 py-0.5 mt-1">se reconnaissent.</span>
         </Reveal>
       </div>
-      <Arc items={PROJECTS} carte={{ w: 250, h: 330 }} carteMobile={{ w: 150, h: 200 }}
-        bas={<Link to="/design/projets" className="btn bg-white text-aris-encre !py-3 !px-6 text-[15px] shadow-[0_10px_30px_-10px_rgba(0,0,0,.6)]">Tous les projets <span className="fl" aria-hidden="true">→</span></Link>}
-        renderCarte={(p, dup) => (
-        <Link to={`/design/projets/${p.slug}`} tabIndex={dup ? -1 : undefined} draggable="false" className="group relative block w-full h-full rounded-[18px] overflow-hidden shadow-[0_20px_40px_-20px_rgba(0,0,0,.7)]">
-          <Visuel v={p.couverture} alt={dup ? '' : `${p.nom} — ${p.etiquette}`} fit={p.couverture.fond === '#FFFFFF' ? 'contain' : 'cover'} className="w-full h-full pointer-events-none" eager />
-          <span className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/60 to-transparent" aria-hidden="true" />
-          <span className="absolute left-4 bottom-4 right-4 text-white">
-            <span className="arc-info block label !text-[10px] text-white/80 mb-1">{p.etiquette}</span>
-            <span className="block font-display font-semibold text-[clamp(16px,1.6vw,22px)] leading-tight">{p.nom}</span>
-          </span>
-        </Link>
-      )} />
+      <Carrousel items={PROJECTS} ton="aris"
+        bas={<Link to="/design/projets" className="link-u text-[15px] text-white/85">Tous les projets →</Link>}
+        renderCarte={(p, actif) => (
+          <Link to={`/design/projets/${p.slug}`} draggable="false" tabIndex={actif ? 0 : -1} className="block rounded-[18px] bg-white p-2 sm:p-2.5 text-aris-encre">
+            <div className="media rounded-[12px] overflow-hidden aspect-[16/10]">
+              <Visuel v={p.couverture} alt={`${p.nom}, ${p.etiquette}`} fit={p.couverture.fit === 'contain' || p.couverture.fond === '#FFFFFF' ? 'contain' : 'cover'} className="w-full h-full pointer-events-none" eager />
+            </div>
+            <div className="flex items-center justify-between gap-3 px-3 pt-3 pb-2">
+              <span className="text-[15px] sm:text-lg truncate">{p.nom}</span>
+              <span className="flex gap-1.5 shrink-0">
+                {p.categories.map((c) => <span key={c} className="rounded-full border border-aris-encre/70 px-3 py-0.5 text-[12px] sm:text-[13px]">{c === 'uiux' ? 'UI/UX' : 'Branding'}</span>)}
+              </span>
+            </div>
+          </Link>
+        )} />
     </section>
   );
 }
