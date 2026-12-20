@@ -218,7 +218,7 @@ function Passerelle() {
 export default function AccueilLdj() {
   return (
     <>
-      <Seo title="LDJ Capsule — Photographe portrait, mode street et événement à Nice" description="LDJ Capsule, le studio photo d’ARIS ID à Nice : séances portrait, mode street et événement. Des images vraies, avec de l’attitude." path="/photo" />
+      <Seo title="LDJ Capsule — Photographe portrait, mode street et événement à Nice" description="LDJ Capsule, le studio photo d’ARIS ID à Nice : séances portrait, mode street et événement. Des images vraies, avec de l’attitude." path="/photo" image="/og/ldj.jpg" />
       <Hero />
       <BlocOffre compact />
       <Capsule />

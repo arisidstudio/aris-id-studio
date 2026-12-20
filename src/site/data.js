@@ -60,7 +60,7 @@ export const PROJECTS = [
     categories: ['branding'],
     etiquette: 'Branding & Identity',
     discipline: 'Identité de marque', secteur: 'Tech', annee: '2026',
-    couverture: { src: '/images/site/nomag-logo-bleu.webp', fond: '#1D3BFF' },
+    couverture: { src: '/images/site/nomag-logo-bleu.webp', fond: '#2566E9' },
     contexte: "NO mag-tech est une entreprise tech à l'âme de magazine. Elle propose des solutions technologiques, mais elle informe, analyse et raconte aussi l'actualité tech, avec un regard éditorial assumé.",
     enjeu: 'Porter ces deux univers sans les opposer : une marque reconnaissable, ancrée dans le monde tech, mais qui refuse ses codes les plus attendus.',
     approche: 'Chaque décision visuelle, du logo « no » en italique bold au motif damier, installe une présence forte et mémorable, sur tous les supports.',
@@ -346,9 +346,9 @@ export const OFFRE = {
 };
 
 export const SEANCES = [
-  { id: 'portrait', ref: 'PORTRAIT', nom: 'Portrait', citation: 'Pour vous montrer tel que vous êtes.', pour: 'Profil pro, artiste, créatif', duree: '1 h', tirages: '15 retouchés', livraison: '7 jours', prix: 'Dès 150 €', image: `${L}/ahmed-1.webp` },
-  { id: 'street', ref: 'STREET', nom: 'Mode street', citation: 'La rue comme décor, votre style au centre.', pour: 'Une tenue, une marque, un projet', duree: '1 h 30 · 2 tenues', tirages: '20 retouchés', livraison: '10 jours', prix: 'Dès 220 €', image: `${L}/ellyn-1.webp` },
-  { id: 'evenement', ref: 'ÉVÉNEMENT', nom: 'Événement', citation: "L'ambiance, les gens, les moments forts.", pour: 'Coworkings, soirées', duree: '2 h sur place', tirages: '40 retouchés', livraison: '10 jours', prix: 'Dès 300 €', image: `${L}/repas-de-noel-1.webp` },
+  { id: 'portrait', ref: 'PORTRAIT', nom: 'Portrait', citation: 'Pour vous montrer tel que vous êtes.', pour: 'Profil pro, artiste, créatif', duree: '1 h', tirages: '5 retouchées', livraison: '7 jours', prix: 'Dès 150 €', image: `${L}/ahmed-1.webp` },
+  { id: 'street', ref: 'STREET', nom: 'Mode street', citation: 'La rue comme décor, votre style au centre.', pour: 'Une tenue, une marque, un projet', duree: '1 h 30 · 2 tenues', tirages: '10 retouchées', livraison: '10 jours', prix: 'Dès 220 €', image: `${L}/ellyn-1.webp` },
+  { id: 'evenement', ref: 'ÉVÉNEMENT', nom: 'Événement', citation: "L'ambiance, les gens, les moments forts.", pour: 'Coworkings, soirées', duree: '2 h sur place', tirages: 'À la demande', livraison: '10 jours', prix: 'Dès 300 €', image: `${L}/repas-de-noel-1.webp` },
 ];
 
 export const TEMOIGNAGES = [

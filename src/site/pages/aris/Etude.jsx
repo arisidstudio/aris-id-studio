@@ -70,7 +70,7 @@ export default function EtudeDeCas() {
   const suivant = nextProject(slug);
   return (
     <>
-      <Seo title={`${p.nom} — étude de cas · ARIS ID`} description={excerpt(`${p.accroche} ${p.contexte}`)} path={`/design/projets/${p.slug}`} />
+      <Seo title={`${p.nom} — étude de cas · ARIS ID`} description={excerpt(`${p.accroche} ${p.contexte}`)} path={`/design/projets/${p.slug}`} image={`/og/projets/${p.slug}.jpg`} />
       {/* En-tête */}
       <section className="wrap pt-10 lg:pt-14 pb-10">
         <Link to="/design/projets" className="link-u text-aris-gris text-[15px] anim-monte">← Tous les projets</Link>
@@ -121,7 +121,7 @@ export default function EtudeDeCas() {
       {/* Projet suivant */}
       <section className="border-t border-aris-perle">
         <Link to={`/design/projets/${suivant.slug}`} className="group wrap py-14 lg:py-20 flex items-center justify-between gap-6">
-          <div>
+          <div className="min-w-0">
             <p className="label text-aris-gris">Projet suivant</p>
             <p className="h-xl mt-3 transition-colors group-hover:text-aris-violet">{suivant.nom}</p>
           </div>

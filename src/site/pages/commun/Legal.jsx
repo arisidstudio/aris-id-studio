@@ -3,7 +3,7 @@ import { Seo } from '../../../components/Seo';
 const A = ({ titre, children }) => (
   <section className="py-8 border-t border-aris-perle grid md:grid-cols-[260px_1fr] gap-4 md:gap-10">
     <h3 className="font-display font-semibold text-xl">{titre}</h3>
-    <div className="flex flex-col gap-3 text-[17px] leading-relaxed text-aris-encre/85">{children}</div>
+    <div className="min-w-0 flex flex-col gap-3 text-[17px] leading-relaxed text-aris-encre/85">{children}</div>
   </section>
 );
 const L = ({ items }) => <ul className="flex flex-col gap-2 list-disc pl-5 marker:text-aris-violet">{items.map((x) => <li key={x}>{x}</li>)}</ul>;

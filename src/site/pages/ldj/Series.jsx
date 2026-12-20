@@ -16,7 +16,7 @@ export function SeriesLdj() {
   const liste = SERIES_GRILLE.map(getSerie).filter((s) => f === 'Toutes' || s.type === f);
   return (
     <>
-      <Seo title="Séries · LDJ Capsule" description="Les séries photo de LDJ Capsule à Nice : portraits, mode street et événements. Chaque série raconte une séance." path="/photo/series" />
+      <Seo title="Séries · LDJ Capsule" description="Les séries photo de LDJ Capsule à Nice : portraits, mode street et événements. Chaque série raconte une séance." path="/photo/series" image="/og/ldj.jpg" />
       <section className="wrap pt-14 lg:pt-20 pb-10">
         <h1 className="n-xxl anim-monte">Séries</h1>
         <p className="lead text-ldj-creme/80 mt-6 anim-monte" style={{ '--d': '120ms' }}>Chaque série raconte une séance.</p>
@@ -47,7 +47,7 @@ export function SerieLdj() {
   const suivante = nextSerie(slug);
   return (
     <>
-      <Seo title={`${s.nom} — série ${s.type.toLowerCase()} · LDJ Capsule`} description={s.texte} path={`/photo/series/${s.slug}`} image={s.couverture} />
+      <Seo title={`${s.nom} — série ${s.type.toLowerCase()} · LDJ Capsule`} description={s.texte} path={`/photo/series/${s.slug}`} image={`/og/series/${s.slug}.jpg`} />
       <section className="wrap pt-10 lg:pt-14 pb-12 grid lg:grid-cols-[1.2fr_1fr] gap-10 lg:gap-16 items-end">
         <div className="min-w-0">
           <Link to="/photo/series" className="label link-u text-ldj-gris anim-monte">← Toutes les séries</Link>
@@ -110,9 +110,9 @@ export function SerieLdj() {
 
       <section className="border-t border-ldj-surface">
         <Link to={`/photo/series/${suivante.slug}`} className="group wrap py-14 lg:py-20 flex items-center justify-between gap-6">
-          <div>
+          <div className="min-w-0">
             <p className="label text-ldj-gris">Série suivante</p>
-            <p className="n-xl mt-3 transition-colors group-hover:text-ldj-rouge">{suivante.nom}</p>
+            <p className="n-xl !text-[clamp(44px,10vw,160px)] break-words mt-3 transition-colors group-hover:text-ldj-rouge">{suivante.nom}</p>
           </div>
           <div className="relative w-24 h-32 sm:w-32 sm:h-44 shrink-0 overflow-hidden rounded-[4px]">
             <img src={suivante.couverture} alt="" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />

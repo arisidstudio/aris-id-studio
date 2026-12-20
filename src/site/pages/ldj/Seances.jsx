@@ -17,7 +17,7 @@ const ETAPES = [
 export function SeancesLdj() {
   return (
     <>
-      <Seo title="Séances et tarifs · LDJ Capsule" description="Séances photo à Nice : portrait, mode street et événement. En ce moment, une séance photo street offerte pour les fêtes." path="/photo/seances" />
+      <Seo title="Séances et tarifs · LDJ Capsule" description="Séances photo à Nice : portrait, mode street et événement. En ce moment, une séance photo street offerte pour les fêtes." path="/photo/seances" image="/og/ldj.jpg" />
       <section className="wrap pt-14 lg:pt-20 pb-14">
         <h1 className="n-xxl anim-monte">Séances</h1>
         <p className="lead text-ldj-creme/80 mt-6 max-w-[40ch] anim-monte" style={{ '--d': '120ms' }}>Trois façons de travailler ensemble : portrait, mode street et événement.</p>
@@ -70,7 +70,7 @@ export function ReserverLdj() {
   };
   return (
     <>
-      <Seo title="Réserver une séance · LDJ Capsule" description="Réservez votre séance photo portrait, mode street ou événement à Nice. Réponse sous 24 à 48 h." path="/photo/reserver" />
+      <Seo title="Réserver une séance · LDJ Capsule" description="Réservez votre séance photo portrait, mode street ou événement à Nice. Réponse sous 24 à 48 h." path="/photo/reserver" image="/og/ldj.jpg" />
       <section className="wrap pt-14 lg:pt-20 pb-24 lg:pb-32 grid lg:grid-cols-[1fr_1.3fr] gap-14 lg:gap-20 items-start">
         <div className="lg:sticky lg:top-28">
           <h1 className="n-xl anim-monte">Réserver<br />une séance</h1>

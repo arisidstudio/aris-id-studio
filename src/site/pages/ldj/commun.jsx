@@ -47,7 +47,7 @@ export function Pochette({ s, action }) {
       <p className="mt-2 italic">« {s.citation} »</p>
       <p className="label text-[11px] mt-4 text-ldj-fond/70">Pour : {s.pour}</p>
       <dl className="mt-6 font-mono text-[13px] uppercase border-t border-dashed border-ldj-fond/40">
-        {[['Durée', s.duree], ['Tirages', s.tirages], ['Livraison', s.livraison]].map(([k, v]) => (
+        {[['Durée', s.duree], ['Photos', s.tirages], ['Livraison', s.livraison]].map(([k, v]) => (
           <div key={k} className="flex justify-between gap-4 py-2.5 border-b border-dashed border-ldj-fond/40"><dt className="text-ldj-fond/60">{k}</dt><dd className="text-right">{v}</dd></div>
         ))}
         {PRIX_VISIBLES && <div className="flex justify-between gap-4 py-3 text-base"><dt>Total</dt><dd className="font-bold text-ldj-rouge">{s.prix}</dd></div>}
