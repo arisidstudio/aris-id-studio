@@ -7,6 +7,12 @@ export const CONTACT = {
   ville: 'Nice, France',
 };
 
+export const RESEAUX = [
+  ['Instagram ARIS ID', 'https://www.instagram.com/arisid_studio/'],
+  ['Instagram LDJ Capsule', 'https://www.instagram.com/ldj_capsule/'],
+  ['LinkedIn', 'https://www.linkedin.com/in/lut%C3%A9cia-rustico-011064213'],
+];
+
 /* ───────── ARIS ID — projets ───────── */
 const P = '/images/projets';
 

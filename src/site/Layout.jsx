@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
-import { CONTACT } from './data';
+import { CONTACT, RESEAUX } from './data';
 
 export function useUnivers() {
   const { pathname } = useLocation();
@@ -152,6 +152,11 @@ export function Footer({ univers }) {
               <Link className={a} to="/a-propos">À propos</Link>
               <a className={`${a} break-all`} href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
               <span className="opacity-70">{CONTACT.ville}</span>
+            </div>
+            <div className="col-span-2 sm:col-span-3 flex flex-col sm:flex-row sm:flex-wrap gap-x-8 gap-y-3 pt-2">
+              {RESEAUX.map(([t, href]) => (
+                <a key={href} href={href} target="_blank" rel="noopener noreferrer" className={`${a} inline-flex items-center gap-1.5`}>{t} <span aria-hidden="true">↗</span><span className="sr-only">(nouvel onglet)</span></a>
+              ))}
             </div>
           </div>
         </div>

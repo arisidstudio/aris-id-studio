@@ -6,14 +6,13 @@ import { Champ, Choix, envoyerParMail } from '../../Formulaire';
 
 export default function ContactAris() {
   const [type, setType] = useState('');
-  const [budget, setBudget] = useState('');
   const [envoye, setEnvoye] = useState(false);
   const submit = (e) => {
     e.preventDefault();
     const d = new FormData(e.currentTarget);
     envoyerParMail(`Nouveau projet — ${d.get('entreprise')}`, [
       ['Nom', d.get('nom')], ['Entreprise', d.get('entreprise')], ['Email', d.get('email')], ['Téléphone', d.get('tel')],
-      ['Type de projet', type], ['Budget', budget], ['Délai', d.get('delai')], ['Description', d.get('description')],
+      ['Type de projet', type], ['Budget', d.get('budget')], ['Délai', d.get('delai')], ['Description', d.get('description')],
     ]);
     setEnvoye(true);
   };
@@ -49,7 +48,7 @@ export default function ContactAris() {
             <Champ label="Email" name="email" type="email" placeholder="vous@entreprise.fr" required autoComplete="email" />
             <Champ label="Téléphone" name="tel" type="tel" placeholder="06 00 00 00 00" autoComplete="tel" />
             <div className="sm:col-span-2"><Choix legend="Type de projet" name="type" options={['Branding & Identity', 'UI/UX Design', 'Autre']} required value={type} onChange={setType} /></div>
-            <div className="sm:col-span-2"><Choix legend="Budget" name="budget" options={['Moins de 1 000 €', '1 000 – 3 000 €', 'Plus de 3 000 €']} required value={budget} onChange={setBudget} /></div>
+            <div className="sm:col-span-2"><Champ label="Budget" name="budget" placeholder="Votre budget, si vous en avez un en tête" /></div>
             <div className="sm:col-span-2"><Champ label="Délai" name="delai" placeholder="Ex. : lancement en mars" required /></div>
             <div className="sm:col-span-2"><Champ label="Description du projet" name="description" as="textarea" placeholder="Parlez-moi de votre marque, de vos besoins, de vos envies." required /></div>
             <div className="sm:col-span-2 flex flex-col sm:flex-row sm:items-center gap-4 justify-between">
