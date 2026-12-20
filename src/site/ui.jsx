@@ -83,3 +83,75 @@ export function Marquee({ children, speed = 40, gap = 16, className = '', revers
 }
 
 export const Fleche = () => <span aria-hidden="true">→</span>;
+
+/* Ruban en arc : les cartes tournent sur un grand cercle, en continu.
+   Pause au survol ou au toucher, et on peut le faire tourner au doigt. */
+export function Arc({ items, renderCarte, carte = { w: 260, h: 340 }, carteMobile = { w: 150, h: 200 }, vitesse = 3.2, className = '' }) {
+  const zone = useRef(null);
+  const refs = useRef([]);
+  const st = useRef({ off: 0, drag: false, x0: 0, off0: 0, last: 0, pause: 0, moved: false });
+  const [dim, setDim] = useState({ ...carte, R: 1400, H: 760 });
+  // Répète la liste pour que l'arc soit toujours plein
+  const rep = Math.max(1, Math.ceil(14 / items.length));
+  const liste = Array.from({ length: rep }, () => items).flat();
+
+  useEffect(() => {
+    const calc = () => {
+      const vw = zone.current ? zone.current.clientWidth : window.innerWidth;
+      const c = vw < 768 ? carteMobile : carte;
+      const R = Math.max(vw < 768 ? 620 : 1000, vw * (vw < 768 ? 1.7 : 1.0));
+      setDim({ ...c, R, H: c.h + (vw < 768 ? 150 : 300) });
+    };
+    calc();
+    window.addEventListener('resize', calc);
+    return () => window.removeEventListener('resize', calc);
+  }, []);
+
+  useEffect(() => {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const pas = (dim.w + 18) / dim.R;                 // angle entre deux cartes
+    const total = pas * liste.length;
+    let raf;
+    const tick = (t) => {
+      const s = st.current;
+      const dt = s.last ? Math.min(64, t - s.last) : 16;
+      s.last = t;
+      if (!s.drag && t > s.pause && !reduce) s.off -= (vitesse * Math.PI / 180) * dt / 1000;
+      refs.current.forEach((el, i) => {
+        if (!el) return;
+        let a = ((i * pas + s.off) % total + total) % total;
+        if (a > total / 2) a -= total;
+        const deg = a * 180 / Math.PI;
+        const loin = Math.abs(deg);
+        el.style.transform = `translateX(-50%) rotate(${deg}deg)`;
+        el.style.opacity = loin > 62 ? '0' : '1';
+        el.style.visibility = loin > 70 ? 'hidden' : 'visible';
+        el.dataset.centre = loin < (pas * 90 / Math.PI) ? '1' : '0';
+      });
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [dim, liste.length, vitesse]);
+
+  const down = (e) => { const s = st.current; s.drag = true; s.moved = false; s.x0 = e.clientX; s.off0 = s.off; };
+  const move = (e) => { const s = st.current; if (!s.drag) return; const dx = e.clientX - s.x0; if (Math.abs(dx) > 4) s.moved = true; s.off = s.off0 + dx / dim.R; };
+  const up = () => { const s = st.current; s.drag = false; s.pause = performance.now() + 1500; };
+
+  return (
+    <div ref={zone} className={`marquee relative ${className}`} style={{ height: dim.H }}
+      onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerLeave={up} onPointerCancel={up}
+      onClickCapture={(e) => { if (st.current.moved) { e.preventDefault(); e.stopPropagation(); } }}
+      onMouseEnter={() => { st.current.pause = Infinity; }} onMouseLeave={() => { st.current.pause = performance.now() + 300; }}>
+      {/* Grand cercle sombre sous l'arc */}
+      <div className="absolute left-1/2 -translate-x-1/2 rounded-full bg-black/25 pointer-events-none" aria-hidden="true"
+        style={{ width: dim.R * 2, height: dim.R * 2, top: dim.h * 0.55 }} />
+      {liste.map((it, i) => (
+        <div key={i} ref={(el) => { refs.current[i] = el; }} className="arc-carte absolute left-1/2 top-[8%]"
+          style={{ width: dim.w, height: dim.h, transformOrigin: `50% ${dim.R}px` }} aria-hidden={i >= items.length ? 'true' : undefined}>
+          {renderCarte(it, i >= items.length)}
+        </div>
+      ))}
+    </div>
+  );
+}

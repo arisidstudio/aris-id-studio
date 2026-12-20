@@ -1,83 +1,86 @@
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Seo } from '../../components/Seo';
 
-function Lignes({ couleur = 'rgba(255,255,255,.07)' }) {
-  // Fond de lignes obliques qui dérive lentement
-  return (
-    <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
-      <svg className="porte-lignes absolute top-0 left-0 h-full" style={{ width: '200%' }} preserveAspectRatio="none" viewBox="0 0 2000 1000">
-        {Array.from({ length: 60 }, (_, i) => (
-          <line key={i} x1={i * 40} y1="0" x2={i * 40 - 400} y2="1000" stroke={couleur} strokeWidth="1.5" />
-        ))}
-      </svg>
-    </div>
-  );
-}
+/* Fond rayé horizontal, comme sur la maquette */
+const RAYURES = 'repeating-linear-gradient(180deg, rgba(255,255,255,.05) 0 1px, transparent 1px 20px)';
 
-function Porte({ to, univers, cote }) {
+function Bande({ to, univers, className = '', delai = 0 }) {
   const aris = univers === 'aris';
   return (
-    <Link to={to}
-      className={`group relative flex flex-col justify-between overflow-hidden ${aris ? 'bg-aris-violet text-white' : 'bg-ldj-rouge text-ldj-creme'}
-        p-6 sm:p-8 lg:p-12 lg:rounded-[28px] min-h-0 flex-1 transition-[flex-grow] duration-700 ease-[cubic-bezier(.7,0,.2,1)] lg:hover:flex-[1.25] ${cote}`}
-      aria-label={aris ? 'Entrer dans l’univers design — ARIS ID' : 'Entrer dans l’univers photo — LDJ Capsule'}>
-      {aris
-        ? <img src="/images/brand/motif-bandes-violet.svg" alt="" aria-hidden="true" className="absolute inset-0 w-full h-full object-cover opacity-25 mix-blend-soft-light transition-transform duration-1000 group-hover:scale-110" />
-        : <img src="/images/brand/ldj-symbole-rouge.svg" alt="" aria-hidden="true" className="absolute -right-16 -bottom-16 w-[55%] max-w-[420px] opacity-25 mix-blend-multiply brightness-50 transition-transform duration-700 group-hover:rotate-12" />}
-      <div className="relative flex items-center justify-between">
-        <span className="label">{aris ? 'Design' : 'Photographie'}</span>
+    <Link to={to} className={`porte-bande group absolute flex flex-col items-end justify-center text-right ${className}`}
+      style={{ animationDelay: `${delai}ms` }}
+      aria-label={aris ? 'Entrer dans l’univers design — ARIS ID Studio' : 'Entrer dans l’univers photo — LDJ Capsule'}>
+      <span className="absolute inset-0 transition-opacity duration-500" aria-hidden="true"
+        style={{ background: aris
+          ? 'linear-gradient(90deg, rgba(161,65,175,0) 0%, rgba(161,65,175,.35) 35%, #A141AF 75%)'
+          : 'linear-gradient(90deg, rgba(224,37,27,0) 0%, rgba(224,37,27,.35) 30%, #D4271D 70%)' }} />
+      <span className="absolute inset-0 opacity-70" style={{ background: RAYURES }} aria-hidden="true" />
+      <span className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500" aria-hidden="true"
+        style={{ background: aris ? 'linear-gradient(90deg, transparent 20%, rgba(255,255,255,.08))' : 'linear-gradient(90deg, transparent 20%, rgba(255,255,255,.08))' }} />
+      <span className="relative flex flex-col items-end px-6 sm:px-8 lg:px-8 py-6">
+        <span className="label text-white/90 text-[11px]">{aris ? 'Design' : 'Photographie'}</span>
         {aris
-          ? <img src="/images/brand/aris-logo-blanc.svg" alt="" className="h-7 sm:h-9 w-auto opacity-90" />
-          : <img src="/images/brand/ldj-logo-creme.svg" alt="" className="h-6 sm:h-7 w-auto opacity-90" />}
-      </div>
-      <div className="relative">
-        <p className={aris ? 'h-xl' : 'n-xl'}>
-          {aris ? 'Être reconnu.' : 'Être vu.'}
-        </p>
-        <span className="mt-4 sm:mt-6 inline-flex items-center gap-2 text-base sm:text-lg font-medium border-b border-current pb-1">
-          Entrer <span className="transition-transform duration-300 group-hover:translate-x-1.5" aria-hidden="true">→</span>
+          ? <img src="/images/brand/aris-logo-blanc.svg" alt="ARIS ID Studio" className="mt-3 h-12 sm:h-14 lg:h-[68px] w-auto" />
+          : <img src="/images/brand/ldj-logo-creme.svg" alt="LDJ Capsule" className="mt-3 h-12 sm:h-14 lg:h-[84px] w-auto" />}
+        <span className="mt-3 text-lg lg:text-xl text-white">{aris ? 'Être reconnu.' : 'Être vu.'}</span>
+        <span className="mt-4 inline-flex items-center gap-2 rounded-full bg-ldj-creme text-aris-encre px-5 py-2.5 text-[15px] font-medium transition-transform duration-300 group-hover:-translate-y-0.5">
+          Entrer <span className="transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true">→</span>
         </span>
-      </div>
+      </span>
     </Link>
   );
 }
 
 export default function PortePage() {
+  // 1. Rideau (logo + ligne), puis 2. Deux portes
+  const [etape, setEtape] = useState(1);
+  useEffect(() => {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const t = setTimeout(() => setEtape(2), reduce ? 0 : 2300);
+    return () => clearTimeout(t);
+  }, []);
+
   return (
-    <div className="relative h-[100svh] min-h-[560px] bg-aris-encre text-white overflow-hidden flex flex-col">
+    <div className="relative h-[100svh] min-h-[600px] bg-[#262626] text-white overflow-hidden">
       <Seo title="ARIS ID Studio — Design et photographie à Nice" description="Studio créatif à Nice : identités de marque et maquettes d’interface avec ARIS ID, séances photo portrait, mode street et événement avec LDJ Capsule." path="/" />
-      <Lignes />
-
-      {/* En-tête */}
-      <header className="relative z-10 wrap flex items-center justify-between h-16 lg:h-20 shrink-0 anim-fondu" style={{ '--d': '1200ms' }}>
-        <span className="label text-white/60 hidden sm:block">Studio créatif — Photographie</span>
-        <img src="/images/brand/aris-logo-blanc.svg" alt="ARIS ID Studio" className="h-8 lg:h-9 w-auto sm:absolute sm:left-1/2 sm:-translate-x-1/2" />
-        <nav className="flex gap-5 text-sm" aria-label="Liens">
-          <Link to="/a-propos" className="link-u">À propos</Link>
-          <Link to="/design/contact" className="link-u">Contact</Link>
-        </nav>
-      </header>
-
       <h1 className="sr-only">ARIS ID Studio — choisissez votre univers : design ou photographie</h1>
 
-      {/* Mobile : deux moitiés plein écran, rideau horizontal */}
-      <div className="lg:hidden relative flex-1 flex flex-col min-h-0">
-        <Porte to="/design" univers="aris" cote="porte-haut" />
-        <Porte to="/photo" univers="ldj" cote="porte-bas" />
-        <div className="porte-ligne-h absolute left-0 right-0 top-1/2 h-[2px] -mt-px bg-white z-10" aria-hidden="true" />
-        <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-20 label bg-white text-aris-encre px-3 py-1.5 rounded-full whitespace-nowrap anim-fondu" style={{ '--d': '1300ms' }}>
-          Choisissez votre univers
+      {/* 1. Rideau */}
+      <button type="button" onClick={() => setEtape(2)} aria-label="Passer l’introduction"
+        className={`absolute inset-0 z-30 bg-[#262626] flex items-center justify-center transition-[opacity,visibility] duration-700 ${etape === 1 ? 'opacity-100 visible' : 'opacity-0 invisible'}`}>
+        <span className="rideau-ligne-haut absolute left-1/2 -translate-x-1/2 bottom-1/2 mb-[72px] w-px h-[38vh]" style={{ background: 'linear-gradient(to top, #A141AF, rgba(161,65,175,0))' }} aria-hidden="true" />
+        <span className="rideau-ligne-bas absolute left-1/2 -translate-x-1/2 top-1/2 mt-[72px] w-px h-[38vh]" style={{ background: 'linear-gradient(to bottom, #E0251B, rgba(224,37,27,0))' }} aria-hidden="true" />
+        <span className="flex flex-col items-center">
+          <img src="/images/brand/aris-logo-blanc-violet.svg" alt="" className="h-16 sm:h-24 w-auto anim-monte" style={{ '--d': '500ms' }} />
+          <span className="label text-white/60 mt-5 text-[11px] anim-fondu" style={{ '--d': '900ms' }}>Design &amp; photographie — Nice</span>
         </span>
-      </div>
+      </button>
 
-      {/* Desktop : deux portes côte à côte */}
-      <div className="hidden lg:flex relative z-10 flex-1 min-h-0 wrap pb-10 flex-col">
-        <p className="label text-center text-white/60 mb-6 anim-fondu" style={{ '--d': '1300ms' }}>Choisissez votre univers</p>
-        <div className="relative flex-1 flex gap-4 min-h-0">
-          <Porte to="/design" univers="aris" cote="porte-g" />
-          <Porte to="/photo" univers="ldj" cote="porte-d" />
-          <div className="porte-ligne-v absolute top-0 bottom-0 left-1/2 w-[2px] -ml-px bg-white pointer-events-none" style={{ animation: 'rideau-y .7s cubic-bezier(.7,0,.2,1) both, fondu .4s ease 1.2s reverse forwards' }} aria-hidden="true" />
+      {/* 2. Deux portes */}
+      <div className={`absolute inset-0 flex flex-col ${etape === 2 ? 'porte-on' : ''}`}>
+        <div className="absolute inset-0 pointer-events-none" style={{ background: RAYURES }} aria-hidden="true" />
+        <header className="relative z-10 wrap flex items-center justify-between h-20 lg:h-24 shrink-0 porte-fade" style={{ animationDelay: '200ms' }}>
+          <img src="/images/brand/aris-logo-blanc-violet.svg" alt="ARIS ID Studio" className="h-9 lg:h-10 w-auto" />
+          <nav className="flex gap-6 lg:gap-8 text-[15px]" aria-label="Liens">
+            <Link to="/a-propos" className="link-u">À propos</Link>
+            <Link to="/design/contact" className="link-u">Contact</Link>
+          </nav>
+        </header>
+
+        <div className="relative flex-1 min-h-0">
+          {/* Desktop : bandes décalées, comme la maquette */}
+          <Bande to="/design" univers="aris" delai={250}
+            className="left-0 right-0 top-[3%] h-[46%] lg:left-[6%] lg:right-[4.5%] lg:top-[3%] lg:h-[42%]" />
+          <Bande to="/photo" univers="ldj" delai={450}
+            className="left-0 right-0 top-[51%] h-[46%] lg:left-[20%] lg:right-[40%] lg:top-[45%] lg:h-[34%]" />
         </div>
+
+        <footer className="relative z-10 wrap shrink-0 pb-5 lg:pb-6 porte-fade" style={{ animationDelay: '600ms' }}>
+          <div className="border-t border-white/40 pt-4 flex justify-between gap-4 label text-[10px] sm:text-[11px] text-white/60">
+            <span>Studio créatif — Photographie</span><span>Choisissez votre univers</span>
+          </div>
+        </footer>
       </div>
     </div>
   );

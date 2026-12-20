@@ -17,7 +17,7 @@ export default {
         display: ['"Clash Display"', 'system-ui', 'sans-serif'],
         sans: ['"Excon"', 'system-ui', 'sans-serif'],
         narrow: ['"Archivo Narrow"', '"Arial Narrow"', 'sans-serif'],
-        mono: ['"Syne Mono"', 'ui-monospace', 'monospace'],
+        mono: ['"Excon"', 'system-ui', 'sans-serif'],
       },
       maxWidth: { container: '1440px' },
     },

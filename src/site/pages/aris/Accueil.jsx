@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Seo } from '../../../components/Seo';
-import { Reveal, Btn, Marquee, useInView } from '../../ui';
+import { Reveal, Btn, Arc, useInView } from '../../ui';
 import { PROJECTS, METHODE } from '../../data';
 import { CarteProjet, AppelFinal, Kicker, Portable, Visuel } from './commun';
 
@@ -24,9 +24,9 @@ function Hero() {
 
         {/* Collage « atelier vivant » */}
         <div className="relative aspect-[1/1] sm:aspect-[5/4] lg:aspect-[1/1] w-full max-w-[640px] mx-auto" aria-hidden="true">
-          <div className="absolute left-[18%] top-[6%] w-[58%] aspect-square rounded-full bg-aris-lilas anim-fondu" />
-          <img src="/images/site/aris-portrait.webp" alt="" className="absolute left-[22%] bottom-[4%] h-[88%] w-auto object-contain anim-monte" style={{ '--d': '250ms' }} />
-          <div className="absolute right-0 top-[8%] w-[46%] flotte" style={{ '--r': '4deg', '--d': '0ms' }}>
+          <div className="absolute left-[14%] top-[12%] w-[56%] aspect-square rounded-full bg-aris-lilas anim-fondu" />
+          <img src="/images/site/aris-portrait.webp" alt="" className="absolute left-[16%] bottom-[4%] h-[80%] w-auto object-contain anim-monte" style={{ '--d': '250ms' }} />
+          <div className="absolute -right-[2%] top-[34%] w-[40%] flotte" style={{ '--r': '3deg', '--d': '0ms' }}>
             <div className="anim-monte" style={{ '--d': '450ms' }}><Portable src="/images/site/twist-site.webp" alt="" /></div>
           </div>
           <div className="absolute left-0 top-[14%] w-[30%] rounded-2xl bg-white shadow-[0_18px_40px_-18px_rgba(42,21,48,.35)] p-3 flotte" style={{ '--r': '-6deg', '--d': '600ms' }}>
@@ -40,7 +40,7 @@ function Hero() {
           <div className="absolute left-[4%] bottom-[10%] w-[22%] aspect-square rounded-2xl bg-aris-encre text-white flex items-center justify-center flotte" style={{ '--r': '5deg', '--d': '1200ms' }}>
             <span className="font-display font-semibold text-[clamp(36px,5vw,64px)] anim-monte" style={{ '--d': '650ms' }}>Aa</span>
           </div>
-          <div className="absolute right-[8%] bottom-[6%] w-[20%] aspect-square rounded-2xl bg-aris-jaune text-aris-encre flex items-center justify-center flotte" style={{ '--r': '-4deg', '--d': '300ms' }}>
+          <div className="absolute right-[6%] bottom-[4%] w-[19%] aspect-square rounded-2xl bg-aris-jaune text-aris-encre flex items-center justify-center flotte" style={{ '--r': '-4deg', '--d': '300ms' }}>
             <span className="font-display font-semibold text-[clamp(40px,6vw,80px)] anim-monte" style={{ '--d': '750ms' }}>R</span>
           </div>
         </div>
@@ -65,14 +65,20 @@ function Positionnement() {
 
 function Projets() {
   return (
-    <section className="py-24 lg:py-32 overflow-hidden">
-      <div className="wrap flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12">
-        <Reveal as="h2" className="h-l">Des marques qui<br /><span className="text-aris-violet">se reconnaissent.</span></Reveal>
-        <Reveal delay={100}><Link to="/design/projets" className="link-u font-medium">Tous les projets →</Link></Reveal>
+    <section className="bg-aris-encre text-white pt-20 lg:pt-28 overflow-hidden">
+      <div className="wrap flex flex-col sm:flex-row sm:items-center justify-between gap-6 mb-6 lg:mb-10">
+        <Reveal as="h2" className="font-display font-semibold text-[clamp(32px,4.4vw,64px)] leading-[1.05] tracking-[-.03em]">
+          Des marques qui <span className="inline-block bg-aris-jaune text-aris-encre px-3 lg:px-4 py-0.5 mt-1">se reconnaissent.</span>
+        </Reveal>
+        <Reveal delay={100}><Link to="/design/projets" className="link-u text-[15px] whitespace-nowrap">Tous les projets →</Link></Reveal>
       </div>
-      <Marquee speed={38} gap={20}>
-        {PROJECTS.map((p) => <CarteProjet key={p.slug} p={p} className="w-[72vw] sm:w-[340px] lg:w-[380px] shrink-0" />)}
-      </Marquee>
+      <Arc items={PROJECTS} carte={{ w: 250, h: 330 }} carteMobile={{ w: 150, h: 200 }} renderCarte={(p, dup) => (
+        <Link to={`/design/projets/${p.slug}`} tabIndex={dup ? -1 : undefined} draggable="false" className="group relative block w-full h-full rounded-[18px] overflow-hidden shadow-[0_20px_40px_-20px_rgba(0,0,0,.7)]">
+          <Visuel v={p.couverture} alt={dup ? '' : `${p.nom} — ${p.etiquette}`} fit={p.couverture.fond === '#FFFFFF' ? 'contain' : 'cover'} className="w-full h-full pointer-events-none" eager />
+          <span className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/60 to-transparent" aria-hidden="true" />
+          <span className="absolute left-4 bottom-4 right-4 font-display font-semibold text-[clamp(16px,1.6vw,22px)] leading-tight text-white">{p.nom}</span>
+        </Link>
+      )} />
     </section>
   );
 }

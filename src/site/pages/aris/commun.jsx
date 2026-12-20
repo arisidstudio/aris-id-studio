@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { Reveal, Btn } from '../../ui';
 
 /* Visuel de projet : image, ou aplat de couleur avec le nom en attendant les images */
-export function Visuel({ v, alt = '', className = '', fit = 'cover', sizes }) {
+export function Visuel({ v, alt = '', className = '', fit = 'cover', sizes, eager = false }) {
   if (v.texte) {
     return (
       <div className={`flex items-center justify-center ${className}`} style={{ background: v.fond, color: v.encre }} role="img" aria-label={alt || v.texte}>
@@ -12,7 +12,7 @@ export function Visuel({ v, alt = '', className = '', fit = 'cover', sizes }) {
   }
   return (
     <div className={`overflow-hidden ${className}`} style={{ background: v.fond }}>
-      <img src={v.src} alt={alt} loading="lazy" decoding="async" sizes={sizes}
+      <img src={v.src} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" sizes={sizes} draggable="false"
         className={`w-full h-full ${v.fit === 'contain' || fit === 'contain' ? 'object-contain p-[8%]' : 'object-cover'}`} />
     </div>
   );

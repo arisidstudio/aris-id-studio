@@ -23,7 +23,7 @@ export const PROJECTS = [
     categories: ['branding'],
     etiquette: 'Branding & Identity',
     discipline: 'Identité visuelle', secteur: 'Événementiel', annee: '2026',
-    couverture: { src: `${P}/le-twist/lt-decl-sur-daylight.webp`, fond: '#F2E5DD' },
+    couverture: { src: `${P}/le-twist/lt-decl-sur-daylight.webp`, fond: '#F2E5DD', fit: 'contain' },
     contexte: "Le Twist est la marque d'un bartender lyonnais qui apporte l'expérience d'un vrai bar à cocktails chez les gens : soirées privées, mariages, afterworks. Il forme aussi les futurs bartenders.",
     enjeu: 'Sortir des codes attendus du secteur (noir et doré, shakers qui volent, flammes) pour une image festive mais élégante, premium sans être snob.',
     approche: "Tout part du nom : le twist, c'est la danse, le zeste qu'on torsade au-dessus du verre et le petit plus inattendu. Le « i » du logo devient ce zeste, et ce symbole se décline sur tous les supports, du tablier à la carte des cocktails.",

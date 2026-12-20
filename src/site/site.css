@@ -1,5 +1,4 @@
 @import '@fontsource/archivo-narrow/700.css';
-@import '@fontsource/syne-mono/400.css';
 
 @tailwind base;
 @tailwind components;
@@ -19,7 +18,7 @@ img { max-width: 100%; display: block; }
 ::selection { background: #FFD338; color: #212121; }
 
 .wrap { width: 100%; max-width: 1440px; margin-inline: auto; padding-inline: var(--pad); }
-.label { font-family: 'Syne Mono', ui-monospace, monospace; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
+.label { font-family: 'Excon', system-ui, sans-serif; font-weight: 500; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; }
 .h-xxl { font-family: 'Clash Display', sans-serif; font-weight: 600; font-size: clamp(64px, 12vw, 168px); line-height: .92; letter-spacing: -.04em; }
 .h-xl  { font-family: 'Clash Display', sans-serif; font-weight: 600; font-size: clamp(48px, 8vw, 120px); line-height: .95; letter-spacing: -.035em; }
 .h-l   { font-family: 'Clash Display', sans-serif; font-weight: 600; font-size: clamp(36px, 5vw, 72px); line-height: 1; letter-spacing: -.03em; }
@@ -60,6 +59,17 @@ img { max-width: 100%; display: block; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
 
+
+/* Rideau et portes */
+@keyframes ligne-monte { from { transform: translateX(-50%) scaleY(0); } to { transform: translateX(-50%) scaleY(1); } }
+.rideau-ligne-haut { transform-origin: bottom; animation: ligne-monte 1s cubic-bezier(.7,0,.2,1) both; }
+.rideau-ligne-bas  { transform-origin: top; animation: ligne-monte 1s cubic-bezier(.7,0,.2,1) both; }
+.porte-bande, .porte-fade { opacity: 0; }
+.porte-on .porte-bande { animation: bande-entre 1.1s cubic-bezier(.7,0,.2,1) both; }
+.porte-on .porte-fade { animation: fondu .8s ease both; }
+@keyframes bande-entre { from { opacity: 0; clip-path: inset(0 0 0 100%); } to { opacity: 1; clip-path: inset(0 0 0 0); } }
+@media (prefers-reduced-motion: reduce) { .porte-bande, .porte-fade { opacity: 1; } }
+
 /* ───── Porte d'entrée ───── */
 @keyframes rideau-x { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @keyframes rideau-y { from { transform: scaleY(0); } to { transform: scaleY(1); } }
@@ -95,3 +105,11 @@ img { max-width: 100%; display: block; }
 
 details > summary { list-style: none; cursor: pointer; }
 details > summary::-webkit-details-marker { display: none; }
+
+/* Arc */
+.arc-carte { will-change: transform; transition: opacity .4s; }
+.arc-carte .arc-nom { opacity: 0; transform: translateY(6px); transition: opacity .35s, transform .35s; }
+.arc-carte[data-centre="1"] .arc-nom { opacity: 1; transform: none; }
+.arc-carte .arc-cadre { transition: box-shadow .35s; }
+.arc-carte[data-centre="1"] .arc-cadre { box-shadow: 0 0 0 2px #E0251B; }
+.arc-nom-toujours { opacity: 1 !important; transform: none !important; }

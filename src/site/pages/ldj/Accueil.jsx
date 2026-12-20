@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Seo } from '../../../components/Seo';
-import { Reveal, Btn, Marquee } from '../../ui';
+import { Reveal, Btn, Arc } from '../../ui';
 import { SERIES, SERIES_RUBAN } from '../../data';
-import { CarteSerie, AppelLdj } from './commun';
+import { AppelLdj } from './commun';
 
 const reduit = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -171,14 +171,20 @@ function Viseur() {
 function Dernieres() {
   const liste = SERIES_RUBAN.map((slug) => SERIES.find((s) => s.slug === slug));
   return (
-    <section className="py-24 lg:py-32 overflow-hidden border-t border-ldj-surface">
-      <div className="wrap flex items-end justify-between gap-6 mb-10">
+    <section className="bg-ldj-surface pt-20 lg:pt-28 overflow-hidden">
+      <div className="wrap flex items-end justify-between gap-6 mb-6 lg:mb-10">
         <Reveal as="h2" className="n-l">Dernières séries</Reveal>
-        <Reveal delay={100}><Link to="/photo/series" className="label link-u">Toutes les séries →</Link></Reveal>
+        <Reveal delay={100}><Link to="/photo/series" className="label link-u whitespace-nowrap">Toutes les séries →</Link></Reveal>
       </div>
-      <Marquee speed={42} gap={16}>
-        {liste.map((s) => <CarteSerie key={s.slug} s={s} className="w-[64vw] sm:w-[300px] lg:w-[340px] shrink-0" />)}
-      </Marquee>
+      <Arc items={liste} carte={{ w: 250, h: 330 }} carteMobile={{ w: 150, h: 200 }} renderCarte={(s, dup) => (
+        <Link to={`/photo/series/${s.slug}`} tabIndex={dup ? -1 : undefined} draggable="false" className="arc-cadre relative block w-full h-full rounded-[4px] overflow-hidden bg-ldj-fond">
+          <img src={s.couverture} alt={dup ? '' : `${s.nom} — série ${s.type.toLowerCase()}`} draggable="false" className="w-full h-full object-cover pointer-events-none" />
+          <span className="arc-nom absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-black/75 to-transparent">
+            <span className="block n-l !text-[clamp(20px,2.2vw,30px)]">{s.nom}</span>
+            <span className="block label !text-[10px] text-ldj-creme/75 mt-1">{s.lieu} · {s.annee} · {s.type}</span>
+          </span>
+        </Link>
+      )} />
     </section>
   );
 }
