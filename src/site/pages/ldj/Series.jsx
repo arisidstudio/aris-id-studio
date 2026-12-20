@@ -65,22 +65,47 @@ export function SerieLdj() {
       </section>
 
       <section className="wrap pb-20 flex flex-col gap-3 sm:gap-5">
-        {s.plan.map((ligne, i) => ligne.length === 1 ? (
-          /* Photo mise en avant : affichée en entier, jamais recadrée */
-          <Reveal key={ligne[0]} className="flex justify-center">
-            <img src={ligne[0]} alt={`${s.nom}, photo ${i + 1}`} loading="lazy" decoding="async"
-              width={taille(ligne[0])[0]} height={taille(ligne[0])[1]}
-              className="block w-auto max-w-full h-auto max-h-[92svh] rounded-[6px]" />
-          </Reveal>
-        ) : (
-          <div key={i} className={`grid gap-3 sm:gap-5 ${LIGNE[ligne.length]}`}>
-            {ligne.map((src, j) => (
-              <Reveal key={src} delay={j * 90} className={`overflow-hidden rounded-[6px] bg-ldj-surface ${RATIO[ligne.length]}`}>
-                <img src={src} alt={`${s.nom}, photo ${i + 1}.${j + 1}`} loading="lazy" decoding="async" className="w-full h-full object-cover" />
-              </Reveal>
-            ))}
-          </div>
-        ))}
+        {(() => {
+          // La photo phare n'est jamais recadrée. Si elle est verticale ou carrée,
+          // elle se place à côté des deux photos suivantes pour éviter le vide.
+          const [premiere, ...reste] = s.plan;
+          const phare = premiere.length === 1 ? premiere[0] : null;
+          const [w, h] = phare ? taille(phare) : [1, 1];
+          const aCote = phare && w / h < 1.3 && reste[0] && reste[0].length === 2;
+          const lignes = aCote ? reste.slice(1) : phare ? reste : s.plan;
+          return (
+            <>
+              {phare && aCote && (
+                <div className="grid gap-3 sm:gap-5 md:grid-cols-[1.1fr_1fr]">
+                  <Reveal>
+                    <img src={phare} alt={`${s.nom}, photo phare`} decoding="async" width={w} height={h} className="block w-full h-auto rounded-[6px]" />
+                  </Reveal>
+                  <div className="grid grid-cols-2 md:grid-cols-1 md:grid-rows-2 gap-3 sm:gap-5">
+                    {reste[0].map((src, j) => (
+                      <Reveal key={src} delay={(j + 1) * 90} className="relative overflow-hidden rounded-[6px] bg-ldj-surface aspect-[3/4] md:aspect-auto">
+                        <img src={src} alt={`${s.nom}, photo ${j + 2}`} loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover object-[center_28%]" />
+                      </Reveal>
+                    ))}
+                  </div>
+                </div>
+              )}
+              {phare && !aCote && (
+                <Reveal>
+                  <img src={phare} alt={`${s.nom}, photo phare`} decoding="async" width={w} height={h} className="block w-full h-auto rounded-[6px]" />
+                </Reveal>
+              )}
+              {lignes.map((ligne, i) => (
+                <div key={i} className={`grid gap-3 sm:gap-5 ${LIGNE[ligne.length]}`}>
+                  {ligne.map((src, j) => (
+                    <Reveal key={src} delay={j * 90} className={`overflow-hidden rounded-[6px] bg-ldj-surface ${RATIO[ligne.length]}`}>
+                      <img src={src} alt={`${s.nom}, photo ${i + 3}.${j + 1}`} loading="lazy" decoding="async" className="w-full h-full object-cover" />
+                    </Reveal>
+                  ))}
+                </div>
+              ))}
+            </>
+          );
+        })()}
       </section>
 
       <section className="border-t border-ldj-surface">

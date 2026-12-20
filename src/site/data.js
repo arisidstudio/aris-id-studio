@@ -309,15 +309,15 @@ const serie = (slug, nom, type, texte, plan, nb) => ({
 
 // plan : 1re ligne = pleine largeur, 2e = deux verticales, puis lignes suivantes
 export const SERIES = [
-  serie('tchacksy', 'Tchacksy', 'Mode street', 'Une séance mode street dans le métro et les galeries de Nice : un manteau rouge, des escaliers mécaniques et les lumières de la ville.', [[2], [1, 3], [4, 5, 6]], 6),
-  serie('ahmed', 'Ahmed', 'Portrait', 'Un portrait en studio sur fond crème : costume, montre et attitude posée, pour une image élégante et assurée.', [[2], [1, 3], [4, 5]], 5),
+  serie('tchacksy', 'Tchacksy', 'Mode street', 'Une séance mode street dans le métro et les galeries de Nice : un manteau rouge, des escaliers mécaniques et les lumières de la ville.', [[2], [3, 4], [5, 6, 1]], 6),
+  serie('ahmed', 'Ahmed', 'Portrait', 'Un portrait en studio sur fond crème : costume, montre et attitude posée, pour une image élégante et assurée.', [[2], [3, 4], [5, 1]], 5),
   serie('epiphanie', 'Epiphanie', 'Mode street', 'Une séance mode street dans les galeries et les escaliers de Nice Étoile, entre lumières dorées et décors de Noël.', [[2], [3, 4], [5, 6, 7], [8, 9], [10, 11, 12], [13, 14]], 14),
-  serie('repas-de-noel', 'Repas de Noël', 'Événement', "Le repas de Noël d'une équipe à Nice : raclette, cadeaux et fous rires, saisis sur le vif tout au long de la soirée.", [[2], [1, 3], [4, 5, 6]], 6),
-  serie('ellyn', 'Ellyn', 'Mode street', 'Une balade de nuit dans les rues de Nice : pull rouge, bonnet camouflage et beaucoup d’énergie devant l’objectif.', [[2], [1, 3], [4, 5, 6]], 6),
-  serie('lilian', 'Lilian', 'Mode street', 'Une séance de nuit au flash dans les rues de Nice, avec les bancs, les grilles et les portes colorées comme terrain de jeu.', [[2], [1, 3], [4, 5, 6]], 6),
-  serie('ilona', 'Ilona', 'Mode street', 'Une séance de nuit entre le marché de Noël et les escaliers du Vieux-Nice : veste en cuir, jean large et lumière chaude.', [[2], [1, 3], [4, 5, 6]], 6),
+  serie('repas-de-noel', 'Repas de Noël', 'Événement', "Le repas de Noël d'une équipe à Nice : raclette, cadeaux et fous rires, saisis sur le vif tout au long de la soirée.", [[2], [3, 4], [5, 6, 1]], 6),
+  serie('ellyn', 'Ellyn', 'Mode street', 'Une balade de nuit dans les rues de Nice : pull rouge, bonnet camouflage et beaucoup d’énergie devant l’objectif.', [[2], [3, 4], [5, 6, 1]], 6),
+  serie('lilian', 'Lilian', 'Mode street', 'Une séance de nuit au flash dans les rues de Nice, avec les bancs, les grilles et les portes colorées comme terrain de jeu.', [[2], [3, 4], [5, 6, 1]], 6),
+  serie('ilona', 'Ilona', 'Mode street', 'Une séance de nuit entre le marché de Noël et les escaliers du Vieux-Nice : veste en cuir, jean large et lumière chaude.', [[2], [3, 4], [5, 6, 1]], 6),
   serie('noel-a-nice', 'Noël à Nice', 'Événement', 'Les illuminations de Noël à Nice, la nuit : la grande roue, la façade des Galeries Lafayette et les rues en fête.', [[2], [3, 4], [5, 6]], 6),
-  serie('lutecia', 'Lutécia', 'Portrait', 'Un portrait en studio sur fond rouge, avec une lumière de fenêtre : veste en cuir, bonnet et t-shirt « Stay Spicy ».', [[2], [1, 3], [4, 5]], 5),
+  serie('lutecia', 'Lutécia', 'Portrait', 'Un portrait en studio sur fond rouge, avec une lumière de fenêtre : veste en cuir, bonnet et t-shirt « Stay Spicy ».', [[2], [3, 4], [5, 1]], 5),
 ];
 
 // Ordre de la grille Séries (maquette)

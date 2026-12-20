@@ -14,11 +14,11 @@ function Bande({ to, univers, className = '', delai = 0 }) {
       <span className="absolute inset-0 transition-opacity duration-500" aria-hidden="true"
         style={{ background: aris
           ? 'linear-gradient(90deg, rgba(161,65,175,0) 0%, rgba(161,65,175,.35) 35%, #A141AF 75%)'
-          : 'linear-gradient(270deg, rgba(224,37,27,0) 0%, rgba(224,37,27,.35) 30%, #D4271D 70%)' }} />
+          : 'linear-gradient(270deg, rgba(224,37,27,0) 0%, rgba(224,37,27,.35) 40%, #D4271D 80%)' }} />
       <span className="absolute inset-0 opacity-70" style={{ background: RAYURES }} aria-hidden="true" />
       <span className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500" aria-hidden="true"
         style={{ background: aris ? 'linear-gradient(90deg, transparent 20%, rgba(255,255,255,.08))' : 'linear-gradient(270deg, transparent 20%, rgba(255,255,255,.08))' }} />
-      <span className={`relative flex flex-col px-6 sm:px-8 lg:px-10 py-6 ${aris ? 'items-end' : 'items-start'}`}>
+      <span className={`relative flex flex-col px-6 sm:px-8 lg:px-12 py-6 lg:py-10 ${aris ? 'items-end' : 'items-start'}`}>
         <span className="label text-white/90 text-[11px]">{aris ? 'Design' : 'Photographie'}</span>
         {aris
           ? <img src="/images/brand/aris-logo-blanc.svg" alt="ARIS ID Studio" className="mt-3 h-12 sm:h-14 lg:h-[68px] w-auto" />
@@ -73,7 +73,7 @@ export default function PortePage() {
           <Bande to="/design" univers="aris" delai={250}
             className="left-0 right-0 top-[3%] h-[46%] lg:left-[6%] lg:right-[4.5%] lg:top-[3%] lg:h-[42%]" />
           <Bande to="/photo" univers="ldj" delai={450}
-            className="left-0 right-0 top-[51%] h-[46%] lg:left-[4.5%] lg:right-[42%] lg:top-[51%] lg:h-[36%]" />
+            className="left-0 right-0 top-[51%] h-[46%] lg:left-[4.5%] lg:right-[4.5%] lg:top-[50%] lg:h-[44%]" />
         </div>
 
         <footer className="relative z-10 wrap shrink-0 pb-5 lg:pb-6 porte-fade" style={{ animationDelay: '600ms' }}>
