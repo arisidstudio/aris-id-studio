@@ -1,31 +1,38 @@
-import './index.css';
+import './site/site.css';
 import { ViteReactSSG } from 'vite-react-ssg';
-import App from './App.jsx';
-import Home from './pages/Home.jsx';
-import Projects from './pages/Projects.jsx';
-import ProjectDetail from './pages/ProjectDetail.jsx';
-import Services from './pages/Services.jsx';
-import About from './pages/About.jsx';
-import Resume from './pages/Resume.jsx';
-import Contact from './pages/Contact.jsx';
-import Legal from './pages/Legal.jsx';
-import Offers from './pages/Offers.jsx';
-import NotFound from './pages/NotFound.jsx';
+import Layout from './site/Layout.jsx';
+import Porte from './site/pages/Porte.jsx';
+import AccueilAris from './site/pages/aris/Accueil.jsx';
+import ProjetsAris from './site/pages/aris/Projets.jsx';
+import EtudeDeCas from './site/pages/aris/Etude.jsx';
+import ServicesAris from './site/pages/aris/Services.jsx';
+import ContactAris from './site/pages/aris/Contact.jsx';
+import AccueilLdj from './site/pages/ldj/Accueil.jsx';
+import { SeriesLdj, SerieLdj } from './site/pages/ldj/Series.jsx';
+import { SeancesLdj, ReserverLdj, ConfirmationLdj } from './site/pages/ldj/Seances.jsx';
+import APropos from './site/pages/commun/APropos.jsx';
+import Legal from './site/pages/commun/Legal.jsx';
+import NotFound from './site/pages/commun/NotFound.jsx';
 
 const routes = [
   {
     path: '/',
-    element: <App />,
+    element: <Layout />,
     children: [
-      { index: true, element: <Home /> },
-      { path: 'projets', element: <Projects /> },
-      { path: 'projets/:slug', element: <ProjectDetail /> },
-      { path: 'services', element: <Services /> },
-      { path: 'a-propos', element: <About /> },
-      { path: 'parcours', element: <Resume /> },
-      { path: 'contact', element: <Contact /> },
+      { index: true, element: <Porte /> },
+      { path: 'design', element: <AccueilAris /> },
+      { path: 'design/projets', element: <ProjetsAris /> },
+      { path: 'design/projets/:slug', element: <EtudeDeCas /> },
+      { path: 'design/services', element: <ServicesAris /> },
+      { path: 'design/contact', element: <ContactAris /> },
+      { path: 'photo', element: <AccueilLdj /> },
+      { path: 'photo/series', element: <SeriesLdj /> },
+      { path: 'photo/series/:slug', element: <SerieLdj /> },
+      { path: 'photo/seances', element: <SeancesLdj /> },
+      { path: 'photo/reserver', element: <ReserverLdj /> },
+      { path: 'photo/reserver/merci', element: <ConfirmationLdj /> },
+      { path: 'a-propos', element: <APropos /> },
       { path: 'mentions-legales', element: <Legal /> },
-      { path: 'offres', element: <Offers /> },
       { path: '*', element: <NotFound /> },
     ],
   },

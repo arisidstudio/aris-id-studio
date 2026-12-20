@@ -6,15 +6,21 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE_URL = 'https://www.arisidstudio.com';
 
-const { PROJECTS } = await import(pathToFileURL(path.join(root, 'src/data/projects.js')).href);
+const { PROJECTS, SERIES } = await import(pathToFileURL(path.join(root, 'src/site/data.js')).href);
 
 const routes = [
   '/',
-  '/projets',
-  ...PROJECTS.map((p) => `/projets/${p.slug}`),
-  '/services',
+  '/design',
+  '/design/projets',
+  ...PROJECTS.map((p) => `/design/projets/${p.slug}`),
+  '/design/services',
+  '/design/contact',
+  '/photo',
+  '/photo/series',
+  ...SERIES.map((s) => `/photo/series/${s.slug}`),
+  '/photo/seances',
+  '/photo/reserver',
   '/a-propos',
-  '/contact',
   '/mentions-legales',
 ];
 

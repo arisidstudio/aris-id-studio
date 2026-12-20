@@ -4,15 +4,92 @@
   "headers": [
     {
       "source": "/fonts/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
     },
     {
       "source": "/images/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
     },
     {
       "source": "/assets/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/projets",
+      "destination": "/design/projets",
+      "permanent": true
+    },
+    {
+      "source": "/projets/le-twist",
+      "destination": "/design/projets/le-twist",
+      "permanent": true
+    },
+    {
+      "source": "/projets/no-mag",
+      "destination": "/design/projets/no-mag",
+      "permanent": true
+    },
+    {
+      "source": "/projets/spicy-20s",
+      "destination": "/design/projets/spicy-20s",
+      "permanent": true
+    },
+    {
+      "source": "/projets/tic-tac",
+      "destination": "/design/projets/tic-tac",
+      "permanent": true
+    },
+    {
+      "source": "/projets/cherry-cherie",
+      "destination": "/design/projets/cherry-cherie",
+      "permanent": true
+    },
+    {
+      "source": "/projets/the-morning-party",
+      "destination": "/design/projets/the-morning-party",
+      "permanent": true
+    },
+    {
+      "source": "/projets/:slug",
+      "destination": "/design/projets",
+      "permanent": true
+    },
+    {
+      "source": "/services",
+      "destination": "/design/services",
+      "permanent": true
+    },
+    {
+      "source": "/contact",
+      "destination": "/design/contact",
+      "permanent": true
+    },
+    {
+      "source": "/offres",
+      "destination": "/design/services",
+      "permanent": true
+    },
+    {
+      "source": "/parcours",
+      "destination": "/a-propos",
+      "permanent": true
     }
   ]
 }
