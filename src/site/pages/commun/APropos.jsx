@@ -56,7 +56,7 @@ export default function APropos() {
         <Link to="/photo" className="group relative rounded-[24px] overflow-hidden aspect-[4/5] bg-ldj-fond anim-monte" style={{ '--d': '300ms' }}>
           <img src="/images/site/ldj-hero-fond.webp" alt="" aria-hidden="true" className="absolute inset-0 w-full h-full object-cover object-[72%_center]" />
           <img src="/images/site/ldj-hero-silhouette.webp" alt="Lutécia Rustico avec son appareil photo, côté photo" className="absolute inset-0 w-full h-full object-cover object-[72%_center] transition-transform duration-700 group-hover:scale-[1.03]" />
-          <div className="absolute top-5 left-5 text-ldj-creme"><p className="label text-ldj-rouge">LDJ Capsule</p><p className="n-l !text-[40px] mt-1">La photo</p></div>
+          <div className="absolute top-5 left-5 text-ldj-creme"><p className="label text-ldj-creme/80">LDJ Capsule</p><p className="h-m mt-1">La photo</p></div>
         </Link>
       </section>
 

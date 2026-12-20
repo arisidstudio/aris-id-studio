@@ -86,7 +86,7 @@ export const Fleche = () => <span aria-hidden="true">→</span>;
 
 /* Ruban en arc : les cartes tournent sur un grand cercle, en continu.
    Pause au survol ou au toucher, et on peut le faire tourner au doigt. */
-export function Arc({ items, renderCarte, carte = { w: 260, h: 340 }, carteMobile = { w: 150, h: 200 }, vitesse = 3.2, className = '' }) {
+export function Arc({ items, renderCarte, carte = { w: 260, h: 340 }, carteMobile = { w: 150, h: 200 }, vitesse = 3.2, className = '', bas = null }) {
   const zone = useRef(null);
   const refs = useRef([]);
   const st = useRef({ off: 0, drag: false, x0: 0, off0: 0, last: 0, pause: 0, moved: false });
@@ -139,7 +139,7 @@ export function Arc({ items, renderCarte, carte = { w: 260, h: 340 }, carteMobil
   const up = () => { const s = st.current; s.drag = false; s.pause = performance.now() + 1500; };
 
   return (
-    <div ref={zone} className={`marquee relative ${className}`} style={{ height: dim.H }}
+    <div ref={zone} className={`marquee arc-zone relative ${className}`} style={{ height: dim.H }}
       onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerLeave={up} onPointerCancel={up}
       onClickCapture={(e) => { if (st.current.moved) { e.preventDefault(); e.stopPropagation(); } }}
       onMouseEnter={() => { st.current.pause = Infinity; }} onMouseLeave={() => { st.current.pause = performance.now() + 300; }}>
@@ -152,6 +152,7 @@ export function Arc({ items, renderCarte, carte = { w: 260, h: 340 }, carteMobil
           {renderCarte(it, i >= items.length)}
         </div>
       ))}
+      {bas && <div className="absolute left-1/2 -translate-x-1/2 bottom-[9%] z-10">{bas}</div>}
     </div>
   );
 }

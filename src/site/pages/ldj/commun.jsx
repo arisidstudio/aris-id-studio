@@ -37,7 +37,7 @@ export function Pochette({ s, action }) {
     <article className="relative rounded-[4px] bg-ldj-kraft text-ldj-fond p-6 lg:p-8 flex flex-col shadow-[0_30px_60px_-30px_rgba(0,0,0,.8)]">
       <span className="absolute top-0 left-1/2 -translate-x-1/2 w-20 h-3 rounded-b-full bg-ldj-fond/80" aria-hidden="true" />
       <div className="flex items-center justify-between label text-[11px] text-ldj-fond/70">
-        <span>LDJ Capsule — Labo</span><span>Réf. {s.ref}</span>
+        <span>LDJ Capsule, labo</span><span>Réf. {s.ref}</span>
       </div>
       <div className="mt-5 aspect-[4/3] overflow-hidden rounded-[2px] bg-ldj-fond">
         <img src={s.image} alt="" loading="lazy" className="w-full h-full object-cover" />

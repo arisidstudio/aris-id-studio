@@ -77,7 +77,7 @@ export default function EtudeDeCas() {
         <Link to="/design/projets" className="link-u text-aris-gris text-[15px] anim-monte">← Tous les projets</Link>
         <h1 className="h-xxl mt-8 anim-monte" style={{ '--d': '80ms' }}>{p.nom}</h1>
         <p className="lead mt-6 max-w-[36ch] anim-monte" style={{ '--d': '160ms' }}>{p.accroche}</p>
-        <dl className="mt-10 grid grid-cols-3 gap-6 max-w-[720px] border-t border-aris-perle pt-6 anim-monte" style={{ '--d': '240ms' }}>
+        <dl className="mt-8 grid grid-cols-3 gap-6 max-w-[720px] anim-monte" style={{ '--d': '240ms' }}>
           {[['Discipline', p.discipline], ['Secteur', p.secteur], ['Année', p.annee]].map(([t, v]) => (
             <div key={t}><dt className="label text-aris-gris text-[11px]">{t}</dt><dd className="mt-2 text-[15px] sm:text-base">{v}</dd></div>
           ))}

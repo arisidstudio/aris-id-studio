@@ -9,7 +9,7 @@ function Hero() {
     <section className="relative overflow-hidden">
       <div className="wrap grid lg:grid-cols-[1fr_1.05fr] gap-12 lg:gap-8 items-center pt-10 pb-20 lg:pt-16 lg:pb-28 min-h-[calc(100svh-84px)]">
         <div className="relative z-10">
-          <p className="label text-aris-violet anim-monte">ARIS ID — Studio de design · Nice</p>
+          <p className="label text-aris-violet anim-monte">ARIS ID, studio de design à Nice</p>
           <h1 className="h-xxl mt-6 anim-monte" style={{ '--d': '100ms' }}>
             Être<br /><span className="surligne">reconnu.</span>
           </h1>
@@ -70,13 +70,17 @@ function Projets() {
         <Reveal as="h2" className="font-display font-semibold text-[clamp(32px,4.4vw,64px)] leading-[1.05] tracking-[-.03em]">
           Des marques qui <span className="inline-block bg-aris-jaune text-aris-encre px-3 lg:px-4 py-0.5 mt-1">se reconnaissent.</span>
         </Reveal>
-        <Reveal delay={100}><Link to="/design/projets" className="link-u text-[15px] whitespace-nowrap">Tous les projets →</Link></Reveal>
       </div>
-      <Arc items={PROJECTS} carte={{ w: 250, h: 330 }} carteMobile={{ w: 150, h: 200 }} renderCarte={(p, dup) => (
+      <Arc items={PROJECTS} carte={{ w: 250, h: 330 }} carteMobile={{ w: 150, h: 200 }}
+        bas={<Link to="/design/projets" className="btn bg-white text-aris-encre !py-3 !px-6 text-[15px] shadow-[0_10px_30px_-10px_rgba(0,0,0,.6)]">Tous les projets <span className="fl" aria-hidden="true">→</span></Link>}
+        renderCarte={(p, dup) => (
         <Link to={`/design/projets/${p.slug}`} tabIndex={dup ? -1 : undefined} draggable="false" className="group relative block w-full h-full rounded-[18px] overflow-hidden shadow-[0_20px_40px_-20px_rgba(0,0,0,.7)]">
           <Visuel v={p.couverture} alt={dup ? '' : `${p.nom} — ${p.etiquette}`} fit={p.couverture.fond === '#FFFFFF' ? 'contain' : 'cover'} className="w-full h-full pointer-events-none" eager />
           <span className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/60 to-transparent" aria-hidden="true" />
-          <span className="absolute left-4 bottom-4 right-4 font-display font-semibold text-[clamp(16px,1.6vw,22px)] leading-tight text-white">{p.nom}</span>
+          <span className="absolute left-4 bottom-4 right-4 text-white">
+            <span className="arc-info block label !text-[10px] text-white/80 mb-1">{p.etiquette}</span>
+            <span className="block font-display font-semibold text-[clamp(16px,1.6vw,22px)] leading-tight">{p.nom}</span>
+          </span>
         </Link>
       )} />
     </section>
@@ -138,7 +142,7 @@ function Passerelle() {
     <section className="bg-ldj-fond text-ldj-creme overflow-hidden">
       <Link to="/photo" className="group wrap py-20 lg:py-24 grid md:grid-cols-[1fr_auto] items-center gap-8">
         <div>
-          <p className="label text-ldj-rouge">LDJ Capsule — la photo du studio</p>
+          <p className="label text-ldj-rouge">LDJ Capsule, la photo du studio</p>
           <p className="n-l mt-4">Votre identité est prête. Et vos images ?</p>
         </div>
         <span className="btn bg-ldj-rouge text-ldj-creme w-fit">Découvrir LDJ Capsule <span className="fl" aria-hidden="true">→</span></span>

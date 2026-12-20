@@ -10,8 +10,8 @@ const ETAPES = [
   ['On échange', 'Vous me dites ce que vous voulez montrer.'],
   ['On prépare', 'Lieu, lumière, tenues.'],
   ['La séance', 'On prend le temps, sans pose forcée.'],
-  ['La sélection', 'Je choisis et je retouche les meilleures images.'],
-  ['La livraison', 'Vous recevez votre galerie en ligne.'],
+  ['La sélection', 'Vous choisissez dans une galerie les photos à retoucher.'],
+  ['La livraison', 'Je retouche vos photos et vous les recevez en ligne.'],
 ];
 
 export function SeancesLdj() {

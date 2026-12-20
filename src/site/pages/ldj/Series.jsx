@@ -5,6 +5,9 @@ import { Reveal, Btn } from '../../ui';
 import { SERIES, SERIES_GRILLE, getSerie, nextSerie } from '../../data';
 import { CarteSerie, AppelLdj } from './commun';
 import NotFound from '../commun/NotFound';
+import TAILLES from '../../ldj-sizes.json';
+
+const taille = (src) => TAILLES[src.split('/').pop().replace('.webp', '')] || [1200, 1800];
 
 const FILTRES = ['Toutes', 'Portrait', 'Mode street', 'Événement'];
 
@@ -62,11 +65,18 @@ export function SerieLdj() {
       </section>
 
       <section className="wrap pb-20 flex flex-col gap-3 sm:gap-5">
-        {s.plan.map((ligne, i) => (
+        {s.plan.map((ligne, i) => ligne.length === 1 ? (
+          /* Photo mise en avant : affichée en entier, jamais recadrée */
+          <Reveal key={ligne[0]} className="flex justify-center">
+            <img src={ligne[0]} alt={`${s.nom}, photo ${i + 1}`} loading="lazy" decoding="async"
+              width={taille(ligne[0])[0]} height={taille(ligne[0])[1]}
+              className="block w-auto max-w-full h-auto max-h-[92svh] rounded-[6px]" />
+          </Reveal>
+        ) : (
           <div key={i} className={`grid gap-3 sm:gap-5 ${LIGNE[ligne.length]}`}>
             {ligne.map((src, j) => (
               <Reveal key={src} delay={j * 90} className={`overflow-hidden rounded-[6px] bg-ldj-surface ${RATIO[ligne.length]}`}>
-                <img src={src} alt={`${s.nom}, photo ${i + 1}.${j + 1}`} loading="lazy" decoding="async" className="w-full h-full object-cover" style={ligne.length === 1 ? { objectPosition: 'center 25%' } : undefined} />
+                <img src={src} alt={`${s.nom}, photo ${i + 1}.${j + 1}`} loading="lazy" decoding="async" className="w-full h-full object-cover" />
               </Reveal>
             ))}
           </div>

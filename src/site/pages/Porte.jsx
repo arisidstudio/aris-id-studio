@@ -8,17 +8,17 @@ const RAYURES = 'repeating-linear-gradient(180deg, rgba(255,255,255,.05) 0 1px, 
 function Bande({ to, univers, className = '', delai = 0 }) {
   const aris = univers === 'aris';
   return (
-    <Link to={to} className={`porte-bande group absolute flex flex-col items-end justify-center text-right ${className}`}
+    <Link to={to} className={`porte-bande group absolute flex flex-col justify-center ${aris ? 'items-end text-right' : 'items-start text-left'} ${className}`}
       style={{ animationDelay: `${delai}ms` }}
       aria-label={aris ? 'Entrer dans l’univers design — ARIS ID Studio' : 'Entrer dans l’univers photo — LDJ Capsule'}>
       <span className="absolute inset-0 transition-opacity duration-500" aria-hidden="true"
         style={{ background: aris
           ? 'linear-gradient(90deg, rgba(161,65,175,0) 0%, rgba(161,65,175,.35) 35%, #A141AF 75%)'
-          : 'linear-gradient(90deg, rgba(224,37,27,0) 0%, rgba(224,37,27,.35) 30%, #D4271D 70%)' }} />
+          : 'linear-gradient(270deg, rgba(224,37,27,0) 0%, rgba(224,37,27,.35) 30%, #D4271D 70%)' }} />
       <span className="absolute inset-0 opacity-70" style={{ background: RAYURES }} aria-hidden="true" />
       <span className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500" aria-hidden="true"
-        style={{ background: aris ? 'linear-gradient(90deg, transparent 20%, rgba(255,255,255,.08))' : 'linear-gradient(90deg, transparent 20%, rgba(255,255,255,.08))' }} />
-      <span className="relative flex flex-col items-end px-6 sm:px-8 lg:px-8 py-6">
+        style={{ background: aris ? 'linear-gradient(90deg, transparent 20%, rgba(255,255,255,.08))' : 'linear-gradient(270deg, transparent 20%, rgba(255,255,255,.08))' }} />
+      <span className={`relative flex flex-col px-6 sm:px-8 lg:px-10 py-6 ${aris ? 'items-end' : 'items-start'}`}>
         <span className="label text-white/90 text-[11px]">{aris ? 'Design' : 'Photographie'}</span>
         {aris
           ? <img src="/images/brand/aris-logo-blanc.svg" alt="ARIS ID Studio" className="mt-3 h-12 sm:h-14 lg:h-[68px] w-auto" />
@@ -53,7 +53,7 @@ export default function PortePage() {
         <span className="rideau-ligne-bas absolute left-1/2 -translate-x-1/2 top-1/2 mt-[72px] w-px h-[38vh]" style={{ background: 'linear-gradient(to bottom, #E0251B, rgba(224,37,27,0))' }} aria-hidden="true" />
         <span className="flex flex-col items-center">
           <img src="/images/brand/aris-logo-blanc-violet.svg" alt="" className="h-16 sm:h-24 w-auto anim-monte" style={{ '--d': '500ms' }} />
-          <span className="label text-white/60 mt-5 text-[11px] anim-fondu" style={{ '--d': '900ms' }}>Design &amp; photographie — Nice</span>
+          <span className="label text-white/60 mt-5 text-[11px] anim-fondu" style={{ '--d': '900ms' }}>Design &amp; photographie, Nice</span>
         </span>
       </button>
 
@@ -73,12 +73,12 @@ export default function PortePage() {
           <Bande to="/design" univers="aris" delai={250}
             className="left-0 right-0 top-[3%] h-[46%] lg:left-[6%] lg:right-[4.5%] lg:top-[3%] lg:h-[42%]" />
           <Bande to="/photo" univers="ldj" delai={450}
-            className="left-0 right-0 top-[51%] h-[46%] lg:left-[20%] lg:right-[40%] lg:top-[45%] lg:h-[34%]" />
+            className="left-0 right-0 top-[51%] h-[46%] lg:left-[4.5%] lg:right-[42%] lg:top-[51%] lg:h-[36%]" />
         </div>
 
         <footer className="relative z-10 wrap shrink-0 pb-5 lg:pb-6 porte-fade" style={{ animationDelay: '600ms' }}>
           <div className="border-t border-white/40 pt-4 flex justify-between gap-4 label text-[10px] sm:text-[11px] text-white/60">
-            <span>Studio créatif — Photographie</span><span>Choisissez votre univers</span>
+            <span>Studio créatif, photographie</span><span>Choisissez votre univers</span>
           </div>
         </footer>
       </div>

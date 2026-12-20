@@ -49,7 +49,7 @@ function Hero() {
       </div>
       <div className="wrap relative -mt-28 lg:-mt-48 pb-16 lg:pb-24 grid lg:grid-cols-2 gap-8">
         <div className="lg:max-w-[460px]">
-          <p className="label text-ldj-creme/70 anim-monte" style={{ '--d': '500ms' }}>Photographie — un studio ARIS ID</p>
+          <p className="label text-ldj-creme/70 anim-monte" style={{ '--d': '500ms' }}>Photographie, un studio ARIS ID</p>
           <p className="lead mt-5 anim-monte" style={{ '--d': '600ms' }}>Je photographie des personnes, des rues et des soirées. Des images vraies, avec de l'attitude.</p>
           <div className="mt-8 flex flex-wrap gap-3 anim-monte" style={{ '--d': '700ms' }}>
             <Btn to="/photo/reserver" tone="rouge">Réserver une séance</Btn>
@@ -61,7 +61,8 @@ function Hero() {
   );
 }
 
-/* Obturateur lié au scroll : le diaphragme s'ouvre sur une photo */
+/* Obturateur lié au scroll : le diaphragme s'ouvre sur un défilé de photos */
+const DEFILE = ['epiphanie-1', 'tchacksy-1', 'ilona-1', 'ahmed-1', 'ellyn-1', 'noel-a-nice-1', 'lilian-1', 'lutecia-1', 'repas-de-noel-1'].map((n) => `/images/ldj/${n}.webp`);
 function Capsule() {
   const ref = useRef(null);
   const p = useProgression(ref);
@@ -73,12 +74,23 @@ function Capsule() {
     return [50 + Math.cos(a) * r * 0.5, 50 + Math.sin(a) * r * 0.5];
   });
   const texteVisible = p > 0.45;
+  const [img, setImg] = useState(0);
+  const ouvert = o > 0.15;
+  useEffect(() => {
+    if (!ouvert || reduit()) return;
+    const t = setInterval(() => setImg((v) => (v + 1) % DEFILE.length), 1300);
+    return () => clearInterval(t);
+  }, [ouvert]);
   return (
     <section ref={ref} className="relative h-[220vh]">
       <div className="sticky top-[72px] lg:top-[84px] h-[calc(100svh-72px)] lg:h-[calc(100svh-84px)] overflow-hidden flex items-center">
         <div className="wrap grid lg:grid-cols-2 gap-10 lg:gap-16 items-center w-full">
           <div className="relative aspect-square w-full max-w-[min(520px,52svh)] mx-auto">
-            <img src="/images/ldj/epiphanie-1.webp" alt="Epiphanie, séance mode street à Nice" className="absolute inset-0 w-full h-full object-cover rounded-full" />
+            <div className="absolute inset-0 rounded-full overflow-hidden" role="img" aria-label="Défilé de photos des séries LDJ Capsule">
+              {DEFILE.map((src, i) => (
+                <img key={src} src={src} alt="" className={`absolute inset-0 w-full h-full object-cover transition-[opacity,transform] duration-700 ${i === img ? 'opacity-100 scale-100' : 'opacity-0 scale-110'}`} />
+              ))}
+            </div>
             <svg viewBox="0 0 100 100" className="absolute inset-0 w-full h-full" aria-hidden="true">
               <defs>
                 <mask id="trou">
@@ -99,7 +111,6 @@ function Capsule() {
           <div className={`transition-[opacity,transform] duration-700 ${texteVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}>
             <p className="n-l !text-[clamp(32px,4.2vw,64px)] !leading-[1]">Une capsule garde un instant intact.</p>
             <p className="lead mt-6 text-ldj-creme/80 max-w-[40ch]">Chaque séance en est une : un moment, une lumière, une attitude, gardés pour longtemps.</p>
-            <p className="label text-ldj-rouge mt-8">LDJ = Lutécia Rustico</p>
           </div>
         </div>
       </div>
@@ -174,9 +185,10 @@ function Dernieres() {
     <section className="bg-ldj-surface pt-20 lg:pt-28 overflow-hidden">
       <div className="wrap flex items-end justify-between gap-6 mb-6 lg:mb-10">
         <Reveal as="h2" className="n-l">Dernières séries</Reveal>
-        <Reveal delay={100}><Link to="/photo/series" className="label link-u whitespace-nowrap">Toutes les séries →</Link></Reveal>
       </div>
-      <Arc items={liste} carte={{ w: 250, h: 330 }} carteMobile={{ w: 150, h: 200 }} renderCarte={(s, dup) => (
+      <Arc items={liste} carte={{ w: 250, h: 330 }} carteMobile={{ w: 150, h: 200 }}
+        bas={<Link to="/photo/series" className="btn bg-ldj-rouge text-ldj-creme !py-3 !px-6 text-[15px] shadow-[0_10px_30px_-10px_rgba(0,0,0,.8)]">Toutes les séries <span className="fl" aria-hidden="true">→</span></Link>}
+        renderCarte={(s, dup) => (
         <Link to={`/photo/series/${s.slug}`} tabIndex={dup ? -1 : undefined} draggable="false" className="arc-cadre relative block w-full h-full rounded-[4px] overflow-hidden bg-ldj-fond">
           <img src={s.couverture} alt={dup ? '' : `${s.nom} — série ${s.type.toLowerCase()}`} draggable="false" className="w-full h-full object-cover pointer-events-none" />
           <span className="arc-nom absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-black/75 to-transparent">
@@ -194,7 +206,7 @@ function Passerelle() {
     <section className="bg-white text-aris-encre">
       <Link to="/design" className="group wrap py-20 lg:py-24 grid md:grid-cols-[1fr_auto] items-center gap-8">
         <div>
-          <p className="label text-aris-violet">ARIS ID — le design du studio</p>
+          <p className="label text-aris-violet">ARIS ID, le design du studio</p>
           <p className="h-l mt-4">Vos images sont prêtes. Et votre marque ?</p>
         </div>
         <span className="btn bg-aris-violet text-white w-fit">Découvrir ARIS ID <span className="fl" aria-hidden="true">→</span></span>

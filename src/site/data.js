@@ -174,7 +174,6 @@ export const PROJECTS = [
       ] },
       { type: 'grille', titre: 'Les déclinaisons', format: 'portrait', images: [
         { src: '/images/tt-post-1.webp', legende: 'Publication' },
-        { src: '/images/tt-post-2.webp', legende: 'Publication' },
         { src: '/images/tt-story.webp', legende: 'Gabarit de story' },
       ] },
     ],
@@ -273,7 +272,7 @@ export const METHODE = [
 ];
 
 export const FAQ = [
-  ['Combien coûte un projet ?', 'Selon l’ampleur : moins de 1 000 €, de 1 000 à 3 000 €, ou plus de 3 000 €. Je vous envoie un devis précis après notre premier échange.'],
+  ['Combien coûte un projet ?', 'Chaque projet est différent, le tarif dépend de vos besoins. Écrivez-moi pour en parler : je vous envoie un devis sur mesure, gratuit et sans engagement.'],
   ['Combien de temps ça prend ?', 'Comptez au moins deux semaines, pour une identité comme pour des maquettes. Si c’est urgent, le délai peut être raccourci.'],
   ['Vous développez aussi le site ?', 'Non. Je conçois les maquettes, prêtes à être développées par votre équipe ou votre développeur.'],
   ['On peut travailler à distance ?', 'Oui. Je suis basée à Nice et je travaille avec des clients partout en France.'],
@@ -320,7 +319,7 @@ export const SEANCES = [
 ];
 
 export const TEMOIGNAGES = [
-  { nom: 'Alice Pilastre', role: 'Ostéopathe animale — CEO Les Centauresses', photo: '/images/tm-alice.webp', court: 'Son travail est esthétique, cohérent et fidèle à nos intentions.', texte: "Lutecia a très rapidement compris notre philosophie et l'identité du projet. Son travail est esthétique, cohérent et fidèle à nos intentions. En plus d'être créative, elle a été rapide, efficace et agréable dans les échanges. Merci pour ce beau travail qui reflète parfaitement l'univers des Centauresses." },
-  { nom: 'Thalaïna Teixeira', role: 'Chargée de communication — CEO Thalaïna Com', photo: '/images/tm-thalaina.webp', court: "Elle a su comprendre exactement l'univers que je voulais transmettre.", texte: "Lutecia a su comprendre exactement l'univers que je voulais transmettre et le retranscrire à travers un logo et des déclinaisons cohérentes et professionnelles. J'ai énormément apprécié sa patience et son implication, peaufinant chaque détail jusqu'au résultat parfait. Un vrai plaisir de collaborer avec elle." },
-  { nom: 'Marion de Souza', role: 'Graphiste & IA Addict — CEO Branding for All', photo: '/images/tm-marion.webp', court: 'Du 10/10, je la recommande sans hésiter.', texte: "J'ai collaboré avec Lutecia sur plusieurs projets IA et design : créative, réactive et investie à 100 %, elle aborde chaque projet avec sérieux et professionnalisme. Le résultat est toujours propre, de qualité, et à la hauteur des attentes. Du 10/10, je la recommande sans hésiter." },
+  { nom: 'Alice Pilastre', role: 'Ostéopathe animale, CEO Les Centauresses', photo: '/images/tm-alice.webp', court: 'Son travail est esthétique, cohérent et fidèle à nos intentions.', texte: "Lutecia a très rapidement compris notre philosophie et l'identité du projet. Son travail est esthétique, cohérent et fidèle à nos intentions. En plus d'être créative, elle a été rapide, efficace et agréable dans les échanges. Merci pour ce beau travail qui reflète parfaitement l'univers des Centauresses." },
+  { nom: 'Thalaïna Teixeira', role: 'Chargée de communication, CEO Thalaïna Com', photo: '/images/tm-thalaina.webp', court: "Elle a su comprendre exactement l'univers que je voulais transmettre.", texte: "Lutecia a su comprendre exactement l'univers que je voulais transmettre et le retranscrire à travers un logo et des déclinaisons cohérentes et professionnelles. J'ai énormément apprécié sa patience et son implication, peaufinant chaque détail jusqu'au résultat parfait. Un vrai plaisir de collaborer avec elle." },
+  { nom: 'Marion de Souza', role: 'Graphiste & IA Addict, CEO Branding for All', photo: '/images/tm-marion.webp', court: 'Du 10/10, je la recommande sans hésiter.', texte: "J'ai collaboré avec Lutecia sur plusieurs projets IA et design : créative, réactive et investie à 100 %, elle aborde chaque projet avec sérieux et professionnalisme. Le résultat est toujours propre, de qualité, et à la hauteur des attentes. Du 10/10, je la recommande sans hésiter." },
 ];

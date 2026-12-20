@@ -66,6 +66,8 @@ img { max-width: 100%; display: block; }
 .rideau-ligne-bas  { transform-origin: top; animation: ligne-monte 1s cubic-bezier(.7,0,.2,1) both; }
 .porte-bande, .porte-fade { opacity: 0; }
 .porte-on .porte-bande { animation: bande-entre 1.1s cubic-bezier(.7,0,.2,1) both; }
+.porte-on .porte-bande:nth-of-type(2) { animation-name: bande-entre-g; }
+@keyframes bande-entre-g { from { opacity: 0; clip-path: inset(0 100% 0 0); } to { opacity: 1; clip-path: inset(0 0 0 0); } }
 .porte-on .porte-fade { animation: fondu .8s ease both; }
 @keyframes bande-entre { from { opacity: 0; clip-path: inset(0 0 0 100%); } to { opacity: 1; clip-path: inset(0 0 0 0); } }
 @media (prefers-reduced-motion: reduce) { .porte-bande, .porte-fade { opacity: 1; } }
@@ -113,3 +115,10 @@ details > summary::-webkit-details-marker { display: none; }
 .arc-carte .arc-cadre { transition: box-shadow .35s; }
 .arc-carte[data-centre="1"] .arc-cadre { box-shadow: 0 0 0 2px #E0251B; }
 .arc-nom-toujours { opacity: 1 !important; transform: none !important; }
+.arc-carte:hover { z-index: 5; }
+.arc-carte > * { transition: transform .45s cubic-bezier(.2,.8,.2,1), box-shadow .45s, filter .45s; }
+.arc-carte:hover > * { transform: translateY(-26px) scale(1.08); box-shadow: 0 30px 60px -20px rgba(0,0,0,.8); }
+.arc-carte:hover .arc-nom { opacity: 1; transform: none; }
+.arc-carte .arc-info { opacity: 0; transform: translateY(8px); transition: opacity .35s, transform .35s; }
+.arc-carte:hover .arc-info { opacity: 1; transform: none; }
+.arc-zone:hover .arc-carte:not(:hover) > * { filter: brightness(.55) saturate(.7); }

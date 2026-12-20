@@ -42,7 +42,7 @@ export default function ProjetsAris() {
                   <p className="text-lg mt-5 max-w-[38ch]">{p.resume}</p>
                   <p className="text-sm text-aris-gris mt-5">{p.livrablesCourts}</p>
                   <span className="mt-7 inline-flex items-center gap-2 font-medium border-b border-current pb-0.5">
-                    Voir l'étude de cas <span className="transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true">→</span>
+                    Voir le projet <span className="transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true">→</span>
                   </span>
                 </div>
               </Link>
