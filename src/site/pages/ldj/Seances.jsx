@@ -2,8 +2,8 @@ import { useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { Seo } from '../../../components/Seo';
 import { Reveal, Btn } from '../../ui';
-import { SEANCES } from '../../data';
-import { AppelLdj, Pochette } from './commun';
+import { SEANCES, PRIX_VISIBLES } from '../../data';
+import { AppelLdj, Pochette, BlocOffre } from './commun';
 import { Champ, Choix, envoyerParMail } from '../../Formulaire';
 
 const ETAPES = [
@@ -17,11 +17,12 @@ const ETAPES = [
 export function SeancesLdj() {
   return (
     <>
-      <Seo title="Séances et tarifs · LDJ Capsule" description="Séances photo à Nice : portrait dès 150 €, mode street dès 220 €, événement dès 300 €. Des tarifs clairs, sans surprise." path="/photo/seances" />
+      <Seo title="Séances et tarifs · LDJ Capsule" description="Séances photo à Nice : portrait, mode street et événement. En ce moment, une séance photo street offerte pour les fêtes." path="/photo/seances" />
       <section className="wrap pt-14 lg:pt-20 pb-14">
         <h1 className="n-xxl anim-monte">Séances</h1>
-        <p className="lead text-ldj-creme/80 mt-6 max-w-[40ch] anim-monte" style={{ '--d': '120ms' }}>Trois façons de travailler ensemble. Des tarifs clairs, sans surprise.</p>
+        <p className="lead text-ldj-creme/80 mt-6 max-w-[40ch] anim-monte" style={{ '--d': '120ms' }}>Trois façons de travailler ensemble : portrait, mode street et événement.</p>
       </section>
+      <section className="wrap pb-14"><Reveal><BlocOffre /></Reveal></section>
       <section className="wrap pb-10 grid md:grid-cols-3 gap-6 lg:gap-8">
         {SEANCES.map((s, i) => (
           <Reveal key={s.id} delay={i * 110} className={i === 1 ? 'md:-translate-y-0 md:rotate-[.6deg]' : i === 0 ? 'md:rotate-[-.8deg]' : 'md:rotate-[.4deg]'}>
@@ -30,7 +31,7 @@ export function SeancesLdj() {
         ))}
       </section>
       <section className="wrap pb-24">
-        <p className="label text-[11px] text-ldj-gris text-center leading-relaxed">Nice et alentours · Événement : 120 € l'heure supplémentaire · Acompte de 50 % à la réservation, solde à la livraison</p>
+        <p className="label text-[11px] text-ldj-gris text-center leading-relaxed">{PRIX_VISIBLES ? "Nice et alentours · Événement : 120 € l'heure supplémentaire · Acompte de 50 % à la réservation, solde à la livraison" : 'Nice et alentours · Tarifs sur demande'}</p>
       </section>
 
       <section className="border-t border-ldj-surface">
@@ -55,7 +56,7 @@ export function SeancesLdj() {
 export function ReserverLdj() {
   const [params] = useSearchParams();
   const nav = useNavigate();
-  const types = { portrait: 'Portrait', street: 'Mode street', evenement: 'Événement' };
+  const types = { offre: 'Séance street offerte', portrait: 'Portrait', street: 'Mode street', evenement: 'Événement' };
   const [type, setType] = useState(types[params.get('formule')] || '');
   const formule = SEANCES.find((s) => types[s.id] === type);
   const submit = (e) => {
@@ -74,6 +75,13 @@ export function ReserverLdj() {
         <div className="lg:sticky lg:top-28">
           <h1 className="n-xl anim-monte">Réserver<br />une séance</h1>
           <p className="lead text-ldj-creme/80 mt-6 anim-monte" style={{ '--d': '120ms' }}>Dites-m'en un peu plus. Je vous réponds sous 24 à 48 h.</p>
+          {type === 'Séance street offerte' && (
+            <div className="mt-10 max-w-[380px] rounded-[6px] bg-ldj-rouge p-6 anim-fondu">
+              <p className="label text-[11px]">Offre des fêtes</p>
+              <p className="n-l mt-2 !text-[44px]">Offerte.</p>
+              <p className="mt-3 text-ldj-creme/90">Séance photo street de 30 min à 1 h, seul(e), à deux ou entre amis. 5 photos retouchées. Du 21/12 au 02/01, places limitées.</p>
+            </div>
+          )}
           {formule && (
             <div className="mt-10 max-w-[380px] anim-fondu" key={formule.id}>
               <p className="label text-ldj-gris mb-4">Formule choisie</p>
@@ -86,7 +94,7 @@ export function ReserverLdj() {
           <Champ sombre label="Email" name="email" type="email" placeholder="vous@mail.fr" required autoComplete="email" />
           <Champ sombre label="Téléphone" name="tel" type="tel" placeholder="06 00 00 00 00" autoComplete="tel" />
           <Champ sombre label="Date souhaitée" name="date" type="date" />
-          <div className="sm:col-span-2"><Choix sombre legend="Type de séance" name="type" options={['Portrait', 'Mode street', 'Événement', 'Autre']} required value={type} onChange={setType} /></div>
+          <div className="sm:col-span-2"><Choix sombre legend="Type de séance" name="type" options={['Séance street offerte', 'Portrait', 'Mode street', 'Événement', 'Autre']} required value={type} onChange={setType} /></div>
           <div className="sm:col-span-2"><Champ sombre label="Lieu" name="lieu" placeholder="Ex. : Vieux-Nice" /></div>
           {type === 'Événement' && (
             <>
@@ -96,7 +104,7 @@ export function ReserverLdj() {
           )}
           <div className="sm:col-span-2"><Champ sombre label="Message" name="message" as="textarea" placeholder="Ce que vous voulez montrer, l'ambiance, vos envies." required /></div>
           <div className="sm:col-span-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <p className="text-sm text-ldj-gris">La séance est confirmée à réception de l'acompte de 50 %.</p>
+            <p className="text-sm text-ldj-gris">{PRIX_VISIBLES && type !== 'Séance street offerte' ? "La séance est confirmée à réception de l'acompte de 50 %." : 'Je vous confirme la date par e-mail.'}</p>
             <button type="submit" className="btn bg-ldj-rouge text-ldj-creme justify-center">Envoyer ma demande <span className="fl" aria-hidden="true">→</span></button>
           </div>
         </form>
@@ -112,7 +120,7 @@ export function ConfirmationLdj() {
       <section className="wrap min-h-[70svh] py-24 flex flex-col justify-center items-start">
         <span className="w-4 h-4 rounded-full bg-ldj-rouge rec mb-8" aria-hidden="true" />
         <h1 className="n-xl max-w-[16ch] anim-monte">Merci, votre demande est bien arrivée.</h1>
-        <p className="lead mt-8 max-w-[44ch] text-ldj-creme/80 anim-monte" style={{ '--d': '120ms' }}>Votre messagerie s'est ouverte avec la demande pré-remplie : pensez à l'envoyer. Je vous réponds sous 24 à 48 h pour fixer la date. La séance est confirmée à réception de l'acompte de 50 %.</p>
+        <p className="lead mt-8 max-w-[44ch] text-ldj-creme/80 anim-monte" style={{ '--d': '120ms' }}>Votre messagerie s'est ouverte avec la demande pré-remplie : pensez à l'envoyer. Je vous réponds sous 24 à 48 h pour fixer la date ensemble.</p>
         <div className="mt-10 anim-monte" style={{ '--d': '220ms' }}><Btn to="/photo/series" tone="contour">En attendant, voir les séries</Btn></div>
       </section>
     </>

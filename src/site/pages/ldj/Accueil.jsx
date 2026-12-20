@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { Seo } from '../../../components/Seo';
 import { Reveal, Btn, Arc } from '../../ui';
 import { SERIES, SERIES_RUBAN } from '../../data';
-import { AppelLdj } from './commun';
+import { AppelLdj, BlocOffre } from './commun';
 
 const reduit = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -220,6 +220,7 @@ export default function AccueilLdj() {
     <>
       <Seo title="LDJ Capsule — Photographe portrait, mode street et événement à Nice" description="LDJ Capsule, le studio photo d’ARIS ID à Nice : séances portrait, mode street et événement. Des images vraies, avec de l’attitude." path="/photo" />
       <Hero />
+      <BlocOffre compact />
       <Capsule />
       <Viseur />
       <Dernieres />

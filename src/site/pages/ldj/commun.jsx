@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Reveal, Btn } from '../../ui';
+import { PRIX_VISIBLES, OFFRE } from '../../data';
 
 export function CarteSerie({ s, className = '', ratio = 'aspect-[3/4]' }) {
   return (
@@ -49,9 +50,48 @@ export function Pochette({ s, action }) {
         {[['Durée', s.duree], ['Tirages', s.tirages], ['Livraison', s.livraison]].map(([k, v]) => (
           <div key={k} className="flex justify-between gap-4 py-2.5 border-b border-dashed border-ldj-fond/40"><dt className="text-ldj-fond/60">{k}</dt><dd className="text-right">{v}</dd></div>
         ))}
-        <div className="flex justify-between gap-4 py-3 text-base"><dt>Total</dt><dd className="font-bold text-ldj-rouge">{s.prix}</dd></div>
+        {PRIX_VISIBLES && <div className="flex justify-between gap-4 py-3 text-base"><dt>Total</dt><dd className="font-bold text-ldj-rouge">{s.prix}</dd></div>}
       </dl>
       {action}
     </article>
+  );
+}
+
+/* Offre en cours : séance street offerte */
+export function BlocOffre({ compact = false }) {
+  if (!OFFRE.active) return null;
+  if (compact) {
+    return (
+      <Link to="/photo/reserver?formule=offre" className="group block bg-ldj-rouge text-ldj-creme">
+        <div className="wrap py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <p className="text-[15px] sm:text-base"><span className="label mr-3">Offre des fêtes</span>Une séance photo street offerte, {OFFRE.dates.toLowerCase()}. Places limitées.</p>
+          <span className="inline-flex items-center gap-2 font-medium whitespace-nowrap">Réserver ma séance <span className="transition-transform group-hover:translate-x-1" aria-hidden="true">→</span></span>
+        </div>
+      </Link>
+    );
+  }
+  return (
+    <div className="relative overflow-hidden rounded-[6px] bg-ldj-surface grid md:grid-cols-[1fr_1.15fr]">
+      <div className="relative aspect-[4/5] md:aspect-auto md:min-h-[560px]">
+        <img src={OFFRE.image} alt="Epiphanie sur un escalator, séance mode street à Nice" className="absolute inset-0 w-full h-full object-cover" />
+      </div>
+      <div className="p-7 sm:p-10 lg:p-14 flex flex-col justify-center">
+        <p className="label text-ldj-rouge">Offre des fêtes</p>
+        <h2 className="mt-4">
+          <span className="block font-display font-semibold text-[clamp(26px,3vw,40px)] leading-tight tracking-tight">Votre séance photo street,</span>
+          <span className="block n-xxl !text-[clamp(72px,10vw,150px)]">Offerte<span className="text-ldj-rouge">.</span></span>
+        </h2>
+        <p className="lead mt-6 text-ldj-creme/85 max-w-[40ch]">{OFFRE.accroche}</p>
+        <dl className="mt-8 grid grid-cols-3 gap-4 border-y border-ldj-creme/20 py-5">
+          {[['Durée', OFFRE.duree], ['Photos', OFFRE.photos], ['Dates', OFFRE.dates]].map(([k, v]) => (
+            <div key={k}><dt className="label text-[11px] text-ldj-gris">{k}</dt><dd className="mt-1.5 text-[15px] sm:text-lg">{v}</dd></div>
+          ))}
+        </dl>
+        <div className="mt-8 flex flex-wrap items-center gap-4">
+          <Link to="/photo/reserver?formule=offre" className="btn bg-ldj-rouge text-ldj-creme">Réserver ma séance offerte <span className="fl" aria-hidden="true">→</span></Link>
+          <span className="n-l !text-[22px] bg-ldj-rouge/15 text-ldj-rouge px-3 py-1">Places limitées</span>
+        </div>
+      </div>
+    </div>
   );
 }

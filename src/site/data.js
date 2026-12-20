@@ -331,6 +331,20 @@ export const nextSerie = (slug) => {
   return SERIES[(i + 1) % SERIES.length];
 };
 
+// Tarifs masqués pour le moment (passer à true pour les réafficher)
+export const PRIX_VISIBLES = false;
+
+// Offre en cours
+export const OFFRE = {
+  active: true,
+  titre: 'Votre séance photo street, offerte.',
+  accroche: 'Pour les fêtes, offrez-vous (ou offrez à un proche) une séance photo street à Nice. Seul(e), à deux ou entre amis.',
+  duree: '30 min à 1 h',
+  photos: '5 retouchées',
+  dates: 'Du 21/12 au 02/01',
+  image: '/images/ldj/epiphanie-10.webp',
+};
+
 export const SEANCES = [
   { id: 'portrait', ref: 'PORTRAIT', nom: 'Portrait', citation: 'Pour vous montrer tel que vous êtes.', pour: 'Profil pro, artiste, créatif', duree: '1 h', tirages: '15 retouchés', livraison: '7 jours', prix: 'Dès 150 €', image: `${L}/ahmed-1.webp` },
   { id: 'street', ref: 'STREET', nom: 'Mode street', citation: 'La rue comme décor, votre style au centre.', pour: 'Une tenue, une marque, un projet', duree: '1 h 30 · 2 tenues', tirages: '20 retouchés', livraison: '10 jours', prix: 'Dès 220 €', image: `${L}/ellyn-1.webp` },
